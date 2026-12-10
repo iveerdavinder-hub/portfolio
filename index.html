@@ -2068,6 +2068,79 @@
       width: 1.5rem;
     }
 
+    /* 10) Cinematic layer — grain, vignette, drift, light sweep */
+    .cine-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cine-grain {
+      position: absolute;
+      inset: -60%;
+      opacity: 0.055;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 160px 160px;
+      animation: cineGrain 0.9s steps(4) infinite;
+      will-change: transform;
+    }
+
+    @keyframes cineGrain {
+      0%   { transform: translate3d(0, 0, 0); }
+      25%  { transform: translate3d(-3%, 2%, 0); }
+      50%  { transform: translate3d(2%, -3%, 0); }
+      75%  { transform: translate3d(-2%, -2%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .cine-vignette-fx {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(118% 92% at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.46) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.16), transparent 11%, transparent 89%, rgba(0, 0, 0, 0.2));
+    }
+
+    /* Slow camera drift on photographic media (Ken Burns) */
+    @keyframes cineDrift {
+      from { transform: scale(1.015) translate3d(0, 0, 0); }
+      to   { transform: scale(1.08) translate3d(-1.2%, -1.8%, 0); }
+    }
+
+    .liquid-fig .liquid-media {
+      animation: cineDrift 26s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    /* Parallax depth in the hero */
+    .hero-portrait-col {
+      transform: translateX(-50%) translate3d(0, var(--py, 0px), 0);
+    }
+
+    .hero-giant-name {
+      transform: translateY(calc(6% + var(--py, 0px)));
+    }
+
+    /* Lens light sweep across service cards */
+    .venture-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(112deg, transparent 38%, rgba(243, 241, 234, 0.11) 50%, transparent 62%);
+      transform: translate3d(-130%, 0, 0);
+      transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .venture-media::after {
+      transform: translate3d(130%, 0, 0);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .preloader { display: none !important; }
       .marquee-track { animation: none !important; }
@@ -2077,10 +2150,21 @@
         transform: none !important;
         transition: none !important;
       }
+      .cine-grain { animation: none !important; opacity: 0.035; }
+      .liquid-fig .liquid-media { animation: none !important; }
+      .venture-media::after { display: none !important; }
+      .hero-portrait-col { transform: translateX(-50%) !important; }
+      .hero-giant-name { transform: translateY(6%) !important; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Cinematic overlay: film grain + vignette -->
+  <div class="cine-overlay" aria-hidden="true">
+    <div class="cine-grain"></div>
+    <div class="cine-vignette-fx"></div>
+  </div>
 
   <!-- 1) Preloader -->
   <div class="preloader" id="preloader" role="status" aria-label="Loading AI KE JUGAADU">
@@ -2138,7 +2222,7 @@
       </div>
 
       <!-- Portrait column (Prince, Team Leader) -->
-      <div class="hero-portrait-col">
+      <div class="hero-portrait-col" data-parallax="0.14">
         <figure class="liquid-fig is-bare" role="img" aria-label="Prince — Team Leader at AI KE JUGAADU" data-liquid="30">
           <svg class="liquid-svg" aria-hidden="true">
             <filter id="liq-hero">
@@ -2159,7 +2243,7 @@
       <div class="hero-gradient-base"></div>
 
       <!-- Giant Surname / Agency Display -->
-      <h1 class="hero-giant-name" id="heroName" aria-label="AI KE JUGAADU">
+      <h1 class="hero-giant-name" id="heroName" aria-label="AI KE JUGAADU" data-parallax="-0.1">
         <span class="hero-name-line" data-letters="AI KE"></span>
         <span class="hero-name-line" data-letters="JUGAADU"></span>
       </h1>
@@ -2998,6 +3082,31 @@
     }, { threshold: 0 });
 
     document.querySelectorAll("[data-reveal-lines], .fade-up").forEach((el) => io.observe(el));
+
+    /* Cinematic parallax depth (transform only, rAF-throttled) */
+    const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+    if (!reducedMotion && parallaxEls.length) {
+      let queued = false;
+      const applyParallax = () => {
+        queued = false;
+        const vh = window.innerHeight;
+        parallaxEls.forEach((el) => {
+          const speed = parseFloat(el.getAttribute("data-parallax")) || 0;
+          const box = el.getBoundingClientRect();
+          const progress = (box.top + box.height / 2 - vh / 2) / vh;
+          const offset = Math.max(-90, Math.min(90, progress * speed * 120));
+          el.style.setProperty("--py", offset.toFixed(1) + "px");
+        });
+      };
+      const queueParallax = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(applyParallax);
+      };
+      addEventListener("scroll", queueParallax, { passive: true });
+      addEventListener("resize", queueParallax);
+      applyParallax();
+    }
 
     /* Interactive Voices */
     const VOICES = [
