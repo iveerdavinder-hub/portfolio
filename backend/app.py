@@ -164,7 +164,7 @@ def create_lead(payload: LeadRequest, request: Request, response: Response) -> L
     return LeadReceipt(
         id=lead_id,
         received_at=received_at,
-        message="Enquiry received. Prince, Guri or Raman will reply within one business day.",
+        message="Enquiry received. Prince will reply within one business day.",
     )
 
 
