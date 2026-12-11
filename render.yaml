@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: ai-ke-jugaadu-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /api/health
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      # The GitHub Pages origin can call the API; localhost keeps `npm run dev`
+      # and the FastAPI-served build working.
+      - key: AKJ_ORIGINS
+        value: https://iveerdavinder-hub.github.io,http://localhost:5173,http://127.0.0.1:5173
+      # Set in the Render dashboard, never in git.
+      - key: AKJ_ADMIN_TOKEN
+        sync: false
+      # Either channel is enough; set the pair you use.
+      - key: AKJ_RESEND_API_KEY
+        sync: false
+      - key: AKJ_NOTIFY_TO
+        sync: false
+      - key: AKJ_NOTIFY_FROM
+        sync: false
+      - key: AKJ_TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: AKJ_CHAT_ID
+        sync: false

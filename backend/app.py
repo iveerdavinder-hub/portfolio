@@ -19,7 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import pricing, storage
+from . import notify, pricing, storage
 from .models import (
     HealthResponse,
     LeadReceipt,
@@ -95,6 +95,7 @@ def health() -> HealthResponse:
         service="ai-ke-jugaadu-api",
         version=VERSION,
         lead_store=str(storage.LEADS_FILE),
+        notifications=notify.configured(),
     )
 
 
@@ -158,6 +159,7 @@ def create_lead(payload: LeadRequest, request: Request, response: Response) -> L
     }
 
     lead_id, received_at = storage.save_lead(record)
+    notify.notify_lead({**record, "id": lead_id, "received_at": received_at})
     response.headers["Location"] = f"/api/leads/{lead_id}"
     return LeadReceipt(
         id=lead_id,

@@ -7,6 +7,14 @@
   <meta name="description" content="AI-first design studio. UI/UX, web builds, Meta Ads, short-form video and dropshipping that convert.">
   <meta name="theme-color" content="#08080a">
 
+  <script>
+    // GitHub Pages is static, so the published site calls the FastAPI service
+    // on Render. Locally the Vite proxy keeps /api on localhost.
+    window.AKJ_API_BASE = /\.github\.io$/.test(location.hostname)
+      ? "https://ai-ke-jugaadu-api.onrender.com"
+      : "";
+  </script>
+
   <!-- Brand: favicon / home-screen icon / share card -->
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png">

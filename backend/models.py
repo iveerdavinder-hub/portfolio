@@ -90,3 +90,4 @@ class HealthResponse(BaseModel):
     version: str
     lead_store: str
     quotes_enabled: bool = True
+    notifications: list[str] = Field(default_factory=list)
