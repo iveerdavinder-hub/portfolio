@@ -451,6 +451,63 @@
     @media (min-width: 640px) { .hero-portrait-col { width: 48vw; } }
     @media (min-width: 1024px) { .hero-portrait-col { width: 36vw; } }
 
+    /* Glass slab framing the hero portrait */
+    .hero-portrait-col {
+      padding: 1.1rem 1.1rem 0;
+    }
+
+    .hero-portrait-col::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 1.85rem 1.85rem 0 0;
+      background: linear-gradient(
+        158deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(255, 255, 255, 0.02) 44%,
+        rgba(255, 255, 255, 0.07) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 0;
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 1px 0 0 rgba(255, 255, 255, 0.12),
+        inset -1px 0 0 rgba(255, 255, 255, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 40px 90px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+
+    /* Diagonal light pass, the detail that reads as "glass" */
+    .hero-portrait-col::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 1.85rem 1.85rem 0 0;
+      background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.03) 22%,
+        transparent 42%,
+        transparent 74%,
+        rgba(255, 255, 255, 0.07) 100%
+      );
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-portrait-col .liquid-fig {
+      z-index: 2;
+      border-radius: 1.1rem 1.1rem 0 0;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
     .hero-gradient-base {
       position: absolute;
       inset-inline: 0;
@@ -2091,6 +2148,549 @@
       width: 1.5rem;
     }
 
+    /* 9.5) Python scope estimator + enquiry form */
+    .est-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1023px) {
+      .est-grid { grid-template-columns: 1fr; }
+    }
+
+    .est-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+      padding: 1.75rem;
+      background: #0c0c0f;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+    }
+
+    .est-fieldset { border: 0; min-width: 0; }
+
+    .est-legend {
+      display: block;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .est-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .est-chip { position: relative; cursor: pointer; min-width: 0; }
+
+    .est-chip input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .est-chip-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.6rem 0.8rem;
+      background: #131317;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      transition: border-color 220ms ease, background 220ms ease;
+    }
+
+    .est-chip-name {
+      font-size: 0.875rem;
+      color: var(--foreground);
+      white-space: nowrap;
+    }
+
+    .est-chip-price {
+      font-size: 0.6875rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .est-chip:hover .est-chip-body { border-color: var(--line-strong); }
+
+    .est-chip input:checked + .est-chip-body {
+      background: rgba(255, 59, 29, 0.09);
+      border-color: rgba(255, 59, 29, 0.55);
+    }
+
+    .est-chip input:checked + .est-chip-body .est-chip-price { color: var(--accent); }
+
+    .est-chip input:focus-visible + .est-chip-body {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .est-chip-body.is-loading {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .est-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 640px) {
+      .est-controls { grid-template-columns: 1fr; gap: 1.35rem; }
+    }
+
+    .est-control { display: block; min-width: 0; }
+
+    .est-control-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .est-pages-out {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .est-range {
+      width: 100%;
+      height: 2px;
+      margin-top: 1.1rem;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--line-strong);
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .est-range::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 2px solid #08080a;
+      box-shadow: 0 0 0 1px rgba(255, 59, 29, 0.5);
+      cursor: grab;
+    }
+
+    .est-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 2px solid #08080a;
+      cursor: grab;
+    }
+
+    .est-range:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    .est-seg {
+      display: flex;
+      gap: 0.25rem;
+      margin-top: 0.75rem;
+      padding: 0.25rem;
+      background: #131317;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+    }
+
+    .est-seg-btn {
+      flex: 1;
+      min-width: 0;
+      padding: 0.45rem 0.25rem;
+      background: transparent;
+      border: 0;
+      border-radius: 0.375rem;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .est-seg-btn:hover { color: var(--foreground); }
+
+    .est-seg-btn.is-active {
+      background: var(--foreground);
+      color: #08080a;
+      font-weight: 500;
+    }
+
+    .est-seg-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .est-summary {
+      position: relative;
+      overflow: hidden;
+      padding: 1.75rem;
+      background: linear-gradient(158deg, #151519 0%, #0b0b0e 62%);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+    }
+
+    .est-summary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(115% 80% at 100% 0%, rgba(255, 59, 29, 0.15), transparent 62%);
+    }
+
+    .est-summary > * { position: relative; }
+
+    .est-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .est-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .est-live-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background: var(--accent);
+      animation: estPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes estPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255, 59, 29, 0.55); }
+      70%  { box-shadow: 0 0 0 9px rgba(255, 59, 29, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 59, 29, 0); }
+    }
+
+    .est-live.is-offline .est-live-dot {
+      background: var(--muted);
+      animation: none;
+      box-shadow: none;
+    }
+
+    .est-cur {
+      flex-shrink: 0;
+      font-size: 0.625rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .est-price {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 1.5rem;
+    }
+
+    .est-price-amount {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 3.6vw, 3.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .est-price-amount.is-offline { color: var(--muted); }
+
+    .est-price-sub {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .est-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 1.5rem;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    .est-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+      padding: 0.7rem 0.75rem;
+      background: #0e0e11;
+    }
+
+    .est-meta-val {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      line-height: 1;
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .est-meta-lbl {
+      font-size: 0.5625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .est-breakdown {
+      list-style: none;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .est-breakdown li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .est-breakdown li span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .est-breakdown li span:last-child {
+      flex-shrink: 0;
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .est-breakdown li.is-negative span:last-child { color: #8fd694; }
+
+    .est-note {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .est-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding: 0.85rem 1.1rem;
+      background: var(--foreground);
+      border-radius: 0.5rem;
+      color: #08080a;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 220ms ease, color 220ms ease;
+    }
+
+    .est-cta:hover { background: var(--accent); color: #fff; }
+
+    .est-cta[aria-disabled="true"] {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+    }
+
+    /* Enquiry form */
+    .est-start { padding-top: 0; scroll-margin-top: 6.5rem; }
+
+    #estimate { scroll-margin-top: 5rem; }
+
+    .lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.75rem;
+      background: #0c0c0f;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+    }
+
+    .lead-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .lead-row { grid-template-columns: 1fr; }
+    }
+
+    .lead-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+
+    .lead-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .lead-label span { color: var(--accent); }
+
+    .lead-input,
+    .lead-select,
+    .lead-textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 0.7rem 0.8rem;
+      background: #131317;
+      border: 1px solid var(--line);
+      border-radius: 0.375rem;
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 200ms ease, background 200ms ease;
+    }
+
+    .lead-input::placeholder,
+    .lead-textarea::placeholder { color: rgba(128, 127, 120, 0.72); }
+
+    .lead-input:focus,
+    .lead-select:focus,
+    .lead-textarea:focus {
+      background: #16161b;
+      border-color: rgba(255, 59, 29, 0.6);
+    }
+
+    .lead-input:focus-visible,
+    .lead-select:focus-visible,
+    .lead-textarea:focus-visible {
+      outline: 2px solid rgba(255, 59, 29, 0.45);
+      outline-offset: 1px;
+    }
+
+    .lead-input[aria-invalid="true"],
+    .lead-textarea[aria-invalid="true"] { border-color: var(--accent); }
+
+    .lead-select { appearance: none; cursor: pointer; }
+
+    .lead-textarea {
+      min-height: 7rem;
+      resize: vertical;
+    }
+
+    .lead-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .lead-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+      padding: 0.9rem 1.25rem;
+      background: var(--accent);
+      border: 0;
+      border-radius: 0.5rem;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 200ms ease, opacity 200ms ease;
+    }
+
+    .lead-submit:hover { background: var(--accent-2); }
+
+    .lead-submit:disabled {
+      opacity: 0.55;
+      cursor: progress;
+    }
+
+    .lead-status {
+      min-height: 1.3rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .lead-status a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+    .lead-status.is-ok { color: #8fd694; }
+    .lead-status.is-err { color: var(--accent); }
+
+    .est-assure {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .est-assure li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .est-assure li::before {
+      content: "→";
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .est-live-dot { animation: none !important; }
+    }
+
     /* 10) Cinematic layer — grain, vignette, drift, light sweep */
     .cine-overlay {
       position: fixed;
@@ -2208,6 +2808,7 @@
         <li><a href="#team" class="nav-link">Team</a></li>
         <li><a href="#technologies" class="nav-link">Technologies</a></li>
         <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#estimate" class="nav-link">Estimate</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
@@ -2224,8 +2825,9 @@
     <a href="#team" style="transition-delay: 120ms">Team</a>
     <a href="#technologies" style="transition-delay: 180ms">Technologies</a>
     <a href="#services" style="transition-delay: 240ms">Services</a>
-    <a href="#about" style="transition-delay: 300ms">About</a>
-    <a href="#contact" style="transition-delay: 360ms">Contact</a>
+    <a href="#estimate" style="transition-delay: 300ms">Estimate</a>
+    <a href="#about" style="transition-delay: 360ms">About</a>
+    <a href="#contact" style="transition-delay: 420ms">Contact</a>
   </div>
 
   <main>
@@ -2425,6 +3027,13 @@
               <div>
                 <h3 class="principle-title">SEO &amp; Notion Growth Ops</h3>
                 <p class="principle-copy">Technical SEO, daily page handling, and transparent sprint tracking from kickoff to launch.</p>
+              </div>
+            </li>
+            <li class="fade-up" style="transition-delay: 360ms;">
+              <span class="principle-idx">05</span>
+              <div>
+                <h3 class="principle-title">Python &amp; FastAPI</h3>
+                <p class="principle-copy">The quote engine and enquiry API on this page run on Python — the same stack we use for automation and data work.</p>
               </div>
             </li>
           </ul>
@@ -2801,6 +3410,231 @@
       </ul>
     </section>
 
+    <!-- 7.5) Scope estimator (FastAPI pricing engine) -->
+    <section id="estimate" class="sec">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Scope &amp; Estimate</span></div>
+      <h2 class="sec-h2 sec-h2--xl" data-reveal-lines style="max-width: 18ch; margin-top: 1.5rem;">
+        Price it before you pitch it.
+      </h2>
+      <p class="story-lead fade-up" style="margin-top: 1.5rem;">
+        Choose the pieces you need. Every figure below is calculated by a Python/FastAPI
+        pricing engine running alongside this page — the same logic used to quote real
+        projects, not a hard-coded table.
+      </p>
+
+      <div class="est-grid">
+        <form class="est-panel" id="estForm" aria-label="Project scope estimator">
+          <fieldset class="est-fieldset">
+            <legend class="est-legend">01 — Services</legend>
+            <div class="est-chips" id="estServices">
+              <label class="est-chip">
+                <input type="checkbox" name="services" value="uiux" data-base="1800" data-per-page="320" checked>
+                <span class="est-chip-body">
+                  <span class="est-chip-name">UI/UX Designing</span>
+                  <span class="est-chip-price">from $1,800</span>
+                </span>
+              </label>
+              <label class="est-chip">
+                <input type="checkbox" name="services" value="web" data-base="2400" data-per-page="420" checked>
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Web Designing &amp; Build</span>
+                  <span class="est-chip-price">from $2,400</span>
+                </span>
+              </label>
+              <label class="est-chip">
+                <input type="checkbox" name="services" value="ads" data-base="900" data-per-page="0">
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Meta Ads</span>
+                  <span class="est-chip-price">from $900 / mo</span>
+                </span>
+              </label>
+              <label class="est-chip">
+                <input type="checkbox" name="services" value="video" data-base="750" data-per-page="0">
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Video Editing</span>
+                  <span class="est-chip-price">from $750</span>
+                </span>
+              </label>
+              <label class="est-chip">
+                <input type="checkbox" name="services" value="dropship" data-base="1400" data-per-page="0">
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Dropshipping &amp; Page Handling</span>
+                  <span class="est-chip-price">from $1,400</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="est-controls">
+            <label class="est-control" for="estPages">
+              <span class="est-control-top">
+                <span class="est-legend">02 — Pages</span>
+                <output class="est-pages-out" id="estPagesOut" for="estPages">5</output>
+              </span>
+              <input class="est-range" id="estPages" name="pages" type="range" min="1" max="30" step="1" value="5">
+            </label>
+
+            <div class="est-control">
+              <span class="est-legend" id="estTimelineLabel">03 — Timeline</span>
+              <div class="est-seg" id="estTimeline" role="radiogroup" aria-labelledby="estTimelineLabel">
+                <button type="button" class="est-seg-btn" data-timeline="relaxed" role="radio" aria-checked="false" tabindex="-1">Flexible</button>
+                <button type="button" class="est-seg-btn is-active" data-timeline="standard" role="radio" aria-checked="true" tabindex="0">Standard</button>
+                <button type="button" class="est-seg-btn" data-timeline="express" role="radio" aria-checked="false" tabindex="-1">Express</button>
+              </div>
+            </div>
+          </div>
+
+          <fieldset class="est-fieldset">
+            <legend class="est-legend">04 — Add-ons</legend>
+            <div class="est-chips" id="estAddons">
+              <label class="est-chip">
+                <input type="checkbox" name="addons" value="motion" data-price="450" checked>
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Motion &amp; Interaction</span>
+                  <span class="est-chip-price">+$450</span>
+                </span>
+              </label>
+              <label class="est-chip">
+                <input type="checkbox" name="addons" value="seo" data-price="380">
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Technical SEO</span>
+                  <span class="est-chip-price">+$380</span>
+                </span>
+              </label>
+              <label class="est-chip">
+                <input type="checkbox" name="addons" value="analytics" data-price="260">
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Analytics</span>
+                  <span class="est-chip-price">+$260</span>
+                </span>
+              </label>
+              <label class="est-chip">
+                <input type="checkbox" name="addons" value="copy" data-price="420">
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Conversion Copy</span>
+                  <span class="est-chip-price">+$420</span>
+                </span>
+              </label>
+              <label class="est-chip">
+                <input type="checkbox" name="addons" value="brand" data-price="980">
+                <span class="est-chip-body">
+                  <span class="est-chip-name">Brand Sprint</span>
+                  <span class="est-chip-price">+$980</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="est-summary" aria-live="polite" aria-atomic="true">
+          <div class="est-summary-top">
+            <span class="est-live" id="estLive"><span class="est-live-dot"></span><span id="estStatus">Live estimate</span></span>
+            <span class="est-cur">USD</span>
+          </div>
+
+          <div class="est-price">
+            <span class="est-price-amount" id="estPrice">—</span>
+            <span class="est-price-sub" id="estPriceSub">Choose at least one service</span>
+          </div>
+
+          <div class="est-meta">
+            <div class="est-meta-item">
+              <span class="est-meta-val" id="estWeeks">—</span>
+              <span class="est-meta-lbl">Weeks</span>
+            </div>
+            <div class="est-meta-item">
+              <span class="est-meta-val" id="estServiceCount">0</span>
+              <span class="est-meta-lbl">Services</span>
+            </div>
+            <div class="est-meta-item">
+              <span class="est-meta-val" id="estAddonCount">0</span>
+              <span class="est-meta-lbl">Add-ons</span>
+            </div>
+          </div>
+
+          <ul class="est-breakdown" id="estBreakdown"></ul>
+          <p class="est-note" id="estNote">Estimates exclude ad spend, stock and third-party licences.</p>
+
+          <a href="#start" class="est-cta" id="estCta">
+            Send this scope <span aria-hidden="true">↘</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7.6) Start a project (enquiry intake) -->
+    <section id="start" class="sec est-start">
+      <div class="story-grid">
+        <div class="story-left">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Start a project</span></div>
+          <h2 class="sec-h2" data-reveal-lines style="max-width: 15ch; margin-top: 1.5rem;">
+            Tell us the impossible part.
+          </h2>
+          <p class="story-lead">
+            Send the scope above, or just describe what you are building. Every enquiry is
+            validated and stored by our Python API, then read by Prince, Guri or Raman.
+          </p>
+          <ul class="est-assure">
+            <li>A reply within one business day</li>
+            <li>No obligation, no retainer pitch</li>
+            <li>Your scope is attached automatically</li>
+          </ul>
+        </div>
+
+        <div class="story-right">
+          <form class="lead-form" id="leadForm" novalidate>
+            <div class="lead-row">
+              <label class="lead-field">
+                <span class="lead-label">Name <span aria-hidden="true">*</span></span>
+                <input class="lead-input" id="leadName" name="name" type="text" placeholder="Prince Dahiya" autocomplete="name" required minlength="2" maxlength="80">
+              </label>
+              <label class="lead-field">
+                <span class="lead-label">Email <span aria-hidden="true">*</span></span>
+                <input class="lead-input" id="leadEmail" name="email" type="email" placeholder="you@brand.com" autocomplete="email" required maxlength="160">
+              </label>
+            </div>
+
+            <div class="lead-row">
+              <label class="lead-field">
+                <span class="lead-label">Company</span>
+                <input class="lead-input" id="leadCompany" name="company" type="text" placeholder="Studio or brand" autocomplete="organization" maxlength="120">
+              </label>
+              <label class="lead-field">
+                <span class="lead-label">Phone</span>
+                <input class="lead-input" id="leadPhone" name="phone" type="tel" placeholder="+91 90000 00000" autocomplete="tel" maxlength="32">
+              </label>
+            </div>
+
+            <label class="lead-field">
+              <span class="lead-label">Budget</span>
+              <select class="lead-select" id="leadBudget" name="budget">
+                <option value="">Not sure yet</option>
+                <option value="Under $3k">Under $3k</option>
+                <option value="$3k – $6k">$3k – $6k</option>
+                <option value="$6k – $10k">$6k – $10k</option>
+                <option value="$10k+">$10k+</option>
+              </select>
+            </label>
+
+            <label class="lead-field">
+              <span class="lead-label">Project <span aria-hidden="true">*</span></span>
+              <textarea class="lead-textarea" id="leadMessage" name="message" rows="4" placeholder="What are you building, and what makes it hard?" required minlength="10" maxlength="2000"></textarea>
+            </label>
+
+            <label class="lead-hp" aria-hidden="true">
+              <span>Leave this field empty</span>
+              <input id="leadWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </label>
+
+            <button class="lead-submit" id="leadSubmit" type="submit">
+              <span id="leadSubmitLabel">Send enquiry</span>
+            </button>
+            <p class="lead-status" id="leadStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- 8) About (Impact stats + Interactive Voices) -->
     <section id="about" class="sec">
       <div class="sec-head-row">
@@ -2993,7 +3827,7 @@
         const target = href === "#top" ? document.body : document.querySelector(href);
         if (!target) return;
         e.preventDefault();
-        lenis.scrollTo(target);
+        lenis.scrollTo(target, { offset: -80 });
       });
     });
 
@@ -3195,6 +4029,372 @@
       btn.addEventListener("mouseenter", activate);
       btn.addEventListener("focus", activate);
     });
+  </script>
+
+  <!-- Scope estimator + enquiry form (talks to the Python/FastAPI service) -->
+  <script type="module">
+    const API_BASE = (window.AKJ_API_BASE || "").replace(/\/$/, "");
+    const usd = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
+
+    const estForm = document.getElementById("estForm");
+    const estPages = document.getElementById("estPages");
+    const estPagesOut = document.getElementById("estPagesOut");
+    const estTimeline = document.getElementById("estTimeline");
+    const estPrice = document.getElementById("estPrice");
+    const estPriceSub = document.getElementById("estPriceSub");
+    const estWeeks = document.getElementById("estWeeks");
+    const estServiceCount = document.getElementById("estServiceCount");
+    const estAddonCount = document.getElementById("estAddonCount");
+    const estBreakdown = document.getElementById("estBreakdown");
+    const estNote = document.getElementById("estNote");
+    const estCta = document.getElementById("estCta");
+    const estLive = document.getElementById("estLive");
+    const estStatus = document.getElementById("estStatus");
+
+    const leadForm = document.getElementById("leadForm");
+    const leadSubmit = document.getElementById("leadSubmit");
+    const leadSubmitLabel = document.getElementById("leadSubmitLabel");
+    const leadStatus = document.getElementById("leadStatus");
+    const leadName = document.getElementById("leadName");
+    const leadEmail = document.getElementById("leadEmail");
+    const leadCompany = document.getElementById("leadCompany");
+    const leadPhone = document.getElementById("leadPhone");
+    const leadBudget = document.getElementById("leadBudget");
+    const leadMessage = document.getElementById("leadMessage");
+    const leadWebsite = document.getElementById("leadWebsite");
+
+    if (!estForm || !leadForm) {
+      // Section not on the page — nothing to wire.
+    } else {
+      const state = {
+        timeline: "standard",
+        quote: null,
+        online: true,
+        seq: 0,
+      };
+
+      const checkedValues = (selector) =>
+        Array.from(document.querySelectorAll(selector + ":checked")).map((el) => el.value);
+
+      const selectedServices = () => checkedValues('input[name="services"]');
+      const selectedAddons = () => checkedValues('input[name="addons"]');
+
+      /* ---------- estimate rendering ---------- */
+      const setOffline = (message) => {
+        state.online = false;
+        state.quote = null;
+        estLive.classList.add("is-offline");
+        estStatus.textContent = "Engine offline";
+        estPrice.classList.add("is-offline");
+        estPrice.textContent = "—";
+        estPriceSub.textContent = message;
+        estWeeks.textContent = "—";
+        estBreakdown.innerHTML = "";
+        estNote.textContent = "The price engine runs on Python. Start the API and this panel fills in live.";
+        estCta.setAttribute("aria-disabled", "true");
+        estCta.textContent = "Email us instead";
+        estCta.setAttribute("href", mailtoHref());
+        estCta.onclick = (event) => {
+          event.preventDefault();
+          window.location.href = mailtoHref();
+        };
+      };
+
+      const restoreOnline = () => {
+        state.online = true;
+        estLive.classList.remove("is-offline");
+        estStatus.textContent = "Live estimate";
+        estPrice.classList.remove("is-offline");
+        estCta.removeAttribute("aria-disabled");
+        estCta.innerHTML = 'Send this scope <span aria-hidden="true">↘</span>';
+        estCta.setAttribute("href", "#start");
+        estCta.onclick = null;
+      };
+
+      const renderQuote = (quote) => {
+        state.quote = quote;
+        restoreOnline();
+
+        estPrice.textContent = usd.format(quote.total);
+        estPriceSub.textContent =
+          "Typical range " + usd.format(quote.low) + " – " + usd.format(quote.high);
+        estWeeks.textContent = quote.weeks_min + "–" + quote.weeks_max;
+        estServiceCount.textContent = selectedServices().length;
+        estAddonCount.textContent = selectedAddons().length;
+
+        estBreakdown.innerHTML = "";
+        quote.breakdown.forEach((line) => {
+          const li = document.createElement("li");
+          if (line.amount < 0) li.className = "is-negative";
+          const label = document.createElement("span");
+          label.textContent = line.label;
+          const amount = document.createElement("span");
+          amount.textContent =
+            (line.amount < 0 ? "−" : "") + usd.format(Math.abs(line.amount));
+          li.append(label, amount);
+          estBreakdown.append(li);
+        });
+
+        estNote.textContent = quote.notes.join(" ");
+      };
+
+      const emptyState = () => {
+        state.quote = null;
+        restoreOnline();
+        estStatus.textContent = "Live estimate";
+        estPrice.textContent = "—";
+        estPriceSub.textContent = "Choose at least one service";
+        estWeeks.textContent = "—";
+        estServiceCount.textContent = "0";
+        estAddonCount.textContent = selectedAddons().length;
+        estBreakdown.innerHTML = "";
+        estNote.textContent = "Estimates exclude ad spend, stock and third-party licences.";
+      };
+
+      let debounceTimer = 0;
+      let controller = null;
+
+      const refreshQuote = async () => {
+        const services = selectedServices();
+        const addons = selectedAddons();
+
+        if (!services.length) {
+          emptyState();
+          return;
+        }
+
+        const seq = ++state.seq;
+        if (controller) controller.abort();
+        controller = new AbortController();
+
+        try {
+          const response = await fetch(API_BASE + "/api/quote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              services,
+              add_ons: addons,
+              pages: Number(estPages.value),
+              timeline: state.timeline,
+            }),
+            signal: controller.signal,
+          });
+
+          if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            throw new Error(typeof data.detail === "string" ? data.detail : "Quote rejected");
+          }
+
+          const quote = await response.json();
+          if (seq !== state.seq) return;
+          renderQuote(quote);
+        } catch (error) {
+          if (error.name === "AbortError") return;
+          if (seq !== state.seq) return;
+          setOffline("Start the Python API to calculate this scope.");
+        }
+      };
+
+      const scheduleQuote = () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(refreshQuote, 120);
+      };
+
+      /* ---------- controls ---------- */
+      estForm.addEventListener("change", (event) => {
+        if (event.target.matches('input[name="services"], input[name="addons"], #estPages')) {
+          scheduleQuote();
+        }
+      });
+
+      estPages.addEventListener("input", () => {
+        estPagesOut.textContent = estPages.value;
+        scheduleQuote();
+      });
+
+      const setTimeline = (value) => {
+        state.timeline = value;
+        estTimeline.querySelectorAll(".est-seg-btn").forEach((btn) => {
+          const active = btn.dataset.timeline === value;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-checked", String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+        scheduleQuote();
+      };
+
+      estTimeline.addEventListener("click", (event) => {
+        const btn = event.target.closest(".est-seg-btn");
+        if (btn) setTimeline(btn.dataset.timeline);
+      });
+
+      estTimeline.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        const buttons = Array.from(estTimeline.querySelectorAll(".est-seg-btn"));
+        const current = buttons.findIndex((b) => b.classList.contains("is-active"));
+        const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+        const next = buttons[(current + step + buttons.length) % buttons.length];
+        next.focus();
+        setTimeline(next.dataset.timeline);
+      });
+
+      /* ---------- CTA ---------- */
+      estCta.addEventListener("click", () => {
+        if (estCta.getAttribute("aria-disabled") === "true") return;
+        // Lenis owns the scroll; just move focus for keyboard users.
+        setTimeout(() => leadName && leadName.focus({ preventScroll: true }), 900);
+      });
+
+      /* ---------- enquiry form ---------- */
+      const scopeSummary = () => {
+        const services = selectedServices();
+        if (!services.length) return "No services selected yet.";
+        const parts = services.slice();
+        const addons = selectedAddons();
+        const quote = state.quote;
+        if (addons.length) parts.push("add-ons: " + addons.join(", "));
+        if (quote) {
+          return (
+            "Scope: " +
+            parts.join(", ") +
+            " · " +
+            estPages.value +
+            " pages · " +
+            state.timeline +
+            " timeline · estimate " +
+            usd.format(quote.low) +
+            "–" +
+            usd.format(quote.high)
+          );
+        }
+        return "Scope: " + parts.join(", ") + " · " + estPages.value + " pages";
+      };
+
+      function mailtoHref() {
+        const subject = encodeURIComponent("Project enquiry — AI KE JUGAADU");
+        const body = encodeURIComponent(
+          scopeSummary() + "\n\n" + (leadMessage && leadMessage.value ? leadMessage.value : "")
+        );
+        return "mailto:hello@aikejugaadu.com?subject=" + subject + "&body=" + body;
+      }
+
+      const setStatus = (message, kind) => {
+        leadStatus.className = "lead-status" + (kind ? " is-" + kind : "");
+        leadStatus.textContent = message;
+      };
+
+      const markInvalid = (el, invalid) => {
+        if (invalid) el.setAttribute("aria-invalid", "true");
+        else el.removeAttribute("aria-invalid");
+      };
+
+      leadForm.addEventListener("input", () => {
+        if (leadStatus.classList.contains("is-err")) setStatus("", "");
+      });
+
+      leadForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const name = leadName.value.trim();
+        const email = leadEmail.value.trim();
+        const message = leadMessage.value.trim();
+
+        markInvalid(leadName, name.length < 2);
+        markInvalid(leadEmail, !/^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(email));
+        markInvalid(leadMessage, message.length < 10);
+
+        if (name.length < 2 || message.length < 10 || leadName.hasAttribute("aria-invalid") || leadEmail.hasAttribute("aria-invalid") || leadMessage.hasAttribute("aria-invalid")) {
+          setStatus("Add your name, a real email and a sentence about the project.", "err");
+          if (leadName.hasAttribute("aria-invalid")) leadName.focus();
+          else if (leadEmail.hasAttribute("aria-invalid")) leadEmail.focus();
+          else leadMessage.focus();
+          return;
+        }
+
+        const payload = {
+          name,
+          email,
+          company: leadCompany.value.trim(),
+          phone: leadPhone.value.trim(),
+          budget: leadBudget.value,
+          message,
+          services: selectedServices(),
+          quote_total: state.quote ? state.quote.total : null,
+          website: leadWebsite.value,
+        };
+
+        leadSubmit.disabled = true;
+        leadSubmitLabel.textContent = "Sending…";
+        setStatus("", "");
+
+        try {
+          const response = await fetch(API_BASE + "/api/leads", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json().catch(() => ({}));
+
+          if (response.status === 201) {
+            setStatus(data.message || "Enquiry received.", "ok");
+            leadForm.reset();
+            estPages.value = 5;
+            estPagesOut.textContent = "5";
+            leadSubmitLabel.textContent = "Sent ✓";
+            setTimeout(() => {
+              leadSubmit.disabled = false;
+              leadSubmitLabel.textContent = "Send another";
+            }, 6000);
+            return;
+          }
+
+          if (response.status === 422 && Array.isArray(data.detail)) {
+            const first = data.detail[0];
+            const field = Array.isArray(first.loc) ? first.loc[first.loc.length - 1] : "";
+            const target = { name: leadName, email: leadEmail, message: leadMessage, phone: leadPhone }[field];
+            if (target) {
+              markInvalid(target, true);
+              target.focus();
+            }
+            setStatus(first.msg || "Please check the highlighted field.", "err");
+          } else if (response.status === 429) {
+            setStatus(data.detail || "Too many enquiries — try again shortly.", "err");
+          } else {
+            setStatus(typeof data.detail === "string" ? data.detail : "That didn't send. Try email instead.", "err");
+          }
+        } catch (error) {
+          leadStatus.className = "lead-status is-err";
+          leadStatus.innerHTML =
+            'The API is unreachable. <a href="' + mailtoHref() + '">Email us this scope instead</a>.';
+        } finally {
+          leadSubmit.disabled = false;
+          if (leadSubmitLabel.textContent === "Sending…") leadSubmitLabel.textContent = "Send enquiry";
+        }
+      });
+
+      /* ---------- boot ---------- */
+      refreshQuote();
+
+      // Re-check the engine now and then while the section is in view.
+      if ("IntersectionObserver" in window) {
+        const section = document.getElementById("estimate");
+        const probe = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !state.online) refreshQuote();
+            });
+          },
+          { threshold: 0.2 }
+        );
+        if (section) probe.observe(section);
+      }
+    }
   </script>
 </body>
 </html>
