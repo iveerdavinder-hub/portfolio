@@ -16,7 +16,7 @@ import { join } from "node:path";
 const PAGES_URL = "https://iveerdavinder-hub.github.io/portfolio/";
 
 const git = (args, options = {}) =>
-  execFileSync("git", args, { encoding: "utf8", ...options }).trim();
+  String(execFileSync("git", args, { encoding: "utf8", ...options }) ?? "").trim();
 
 console.log("› building");
 execSync("npm run build", { stdio: "inherit" });
@@ -25,6 +25,11 @@ execSync("npm run build", { stdio: "inherit" });
 writeFileSync(join("dist", ".nojekyll"), "");
 
 const remote = git(["remote", "get-url", "origin"]);
+
+// The throwaway repo has no identity of its own; reuse the one main uses.
+const authorName = git(["config", "user.name"]) || "AI KE JUGAADU";
+const authorEmail = git(["config", "user.email"]) || "hello@aikejugaadu.com";
+
 const tmp = mkdtempSync(join(tmpdir(), "akj-pages-"));
 
 try {
@@ -49,7 +54,12 @@ try {
 
   git(["-C", tmp, "add", "-A", "."]);
   const message = "Deploy " + new Date().toISOString();
-  git(["-C", tmp, "commit", "-q", "--allow-empty", "-m", message]);
+  git([
+    "-c", `user.name=${authorName}`,
+    "-c", `user.email=${authorEmail}`,
+    "-C", tmp, "commit", "-q", "--allow-empty",
+    "-m", message,
+  ]);
   const commit = git(["-C", tmp, "rev-parse", "HEAD"]);
 
   console.log(`› pushing gh-pages${parent ? " (fast-forward)" : " (new branch)"}`);
