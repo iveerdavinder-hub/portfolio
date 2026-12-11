@@ -369,43 +369,6 @@
       overflow: hidden;
     }
 
-    .hero-top {
-      position: relative;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      padding: 7rem var(--gutter) 0;
-    }
-
-    @media (min-width: 640px) {
-      .hero-top {
-        padding-top: 8rem;
-        flex-direction: row;
-        align-items: flex-start;
-        justify-content: flex-end;
-      }
-    }
-
-    .hero-desc {
-      max-width: 26rem;
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: var(--muted);
-      opacity: 0;
-      transform: translateY(16px);
-      transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @media (min-width: 640px) {
-      .hero-desc { text-align: right; }
-    }
-
-    .hero-desc.is-revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Portrait column — the bare cut-out floats over the wordmark */
     .hero-portrait-col {
       position: absolute;
@@ -2741,7 +2704,7 @@
     @media (prefers-reduced-motion: reduce) {
       .preloader { display: none !important; }
       .marquee-track { animation: none !important; }
-      .hero-letter, .hero-desc, .hero-scroll-cue,
+      .hero-letter, .hero-scroll-cue,
       .line-inner, .fade-up, .voice-word {
         opacity: 1 !important;
         transform: none !important;
@@ -2813,12 +2776,6 @@
   <main>
     <!-- 3) Hero -->
     <section id="top" class="hero">
-      <div class="hero-top">
-        <p class="hero-desc" id="heroDesc">
-          We are AI KE JUGAADU, an independent AI-first product and UI/UX design agency partnering with ambitious founders and teams to ship crisp, high-converting digital products.
-        </p>
-      </div>
-
       <!-- Portrait column (Prince, Team Leader) -->
       <div class="hero-portrait-col" data-parallax="0.14">
         <figure class="liquid-fig is-bare" role="img" aria-label="Prince — Team Leader at AI KE JUGAADU" data-liquid="30">
@@ -3856,11 +3813,6 @@
 
     function triggerHeroReveals() {
       nameLetters.forEach((s) => s.classList.add("is-revealed"));
-      const heroDesc = document.getElementById("heroDesc");
-      if (heroDesc) {
-        heroDesc.style.transitionDelay = "2900ms";
-        heroDesc.classList.add("is-revealed");
-      }
       const scrollCue = document.getElementById("heroScrollCue");
       if (scrollCue) {
         scrollCue.style.transitionDelay = "3400ms";
