@@ -8,6 +8,7 @@
     "dev:all": "node scripts/dev.mjs",
     "api": "node scripts/api.mjs",
     "build": "tsc && vite build",
+    "deploy": "node scripts/deploy.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

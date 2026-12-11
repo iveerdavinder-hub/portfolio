@@ -2,19 +2,20 @@
   "name": "AI KE JUGAADU",
   "short_name": "AKJ",
   "description": "AI-first design studio. UI/UX, web builds, Meta Ads, short-form video and dropshipping that convert.",
-  "start_url": "/",
+  "start_url": "../",
+  "scope": "../",
   "display": "standalone",
   "background_color": "#08080a",
   "theme_color": "#08080a",
   "icons": [
     {
-      "src": "/brand/logo-192.png",
+      "src": "logo-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/brand/logo-512.png",
+      "src": "logo-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

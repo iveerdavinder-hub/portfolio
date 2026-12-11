@@ -15,6 +15,9 @@ const proxy = {
 }
 
 export default defineConfig({
+  // Relative asset URLs keep the same build working at / locally and under
+  // the /portfolio/ subpath on GitHub Pages.
+  base: './',
   plugins: [react()],
   server: { proxy },
   preview: { proxy },
