@@ -383,38 +383,8 @@
         padding-top: 8rem;
         flex-direction: row;
         align-items: flex-start;
-        justify-content: space-between;
+        justify-content: flex-end;
       }
-    }
-
-    .hero-roles {
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      color: var(--foreground);
-      font-size: 1.75rem;
-    }
-
-    @media (min-width: 640px) {
-      .hero-roles { font-size: 3.25rem; }
-    }
-
-    .hero-roles span.role-line-mask {
-      display: block;
-      overflow: hidden;
-    }
-
-    .hero-roles span.role-line-inner {
-      display: block;
-      opacity: 0;
-      transform: translateY(110%);
-      transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1), opacity 760ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .hero-roles span.role-line-inner.is-revealed {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .hero-desc {
@@ -2771,7 +2741,7 @@
     @media (prefers-reduced-motion: reduce) {
       .preloader { display: none !important; }
       .marquee-track { animation: none !important; }
-      .hero-letter, .role-line-inner, .hero-desc, .hero-scroll-cue,
+      .hero-letter, .hero-desc, .hero-scroll-cue,
       .line-inner, .fade-up, .voice-word {
         opacity: 1 !important;
         transform: none !important;
@@ -2844,13 +2814,6 @@
     <!-- 3) Hero -->
     <section id="top" class="hero">
       <div class="hero-top">
-        <h2 class="hero-roles" id="heroRoles">
-          <span class="role-line-mask"><span class="role-line-inner">UI/UX Designing</span></span>
-          <span class="role-line-mask"><span class="role-line-inner">Meta Ads</span></span>
-          <span class="role-line-mask"><span class="role-line-inner">Video Editing</span></span>
-          <span class="role-line-mask"><span class="role-line-inner">Dropshipping</span></span>
-        </h2>
-
         <p class="hero-desc" id="heroDesc">
           We are AI KE JUGAADU, an independent AI-first product and UI/UX design agency partnering with ambitious founders and teams to ship crisp, high-converting digital products.
         </p>
@@ -3893,10 +3856,6 @@
 
     function triggerHeroReveals() {
       nameLetters.forEach((s) => s.classList.add("is-revealed"));
-      document.querySelectorAll(".role-line-inner").forEach((el, i) => {
-        el.style.transitionDelay = (2700 + i * 80) + "ms";
-        el.classList.add("is-revealed");
-      });
       const heroDesc = document.getElementById("heroDesc");
       if (heroDesc) {
         heroDesc.style.transitionDelay = "2900ms";
