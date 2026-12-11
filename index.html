@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI KE JUGAADU — Digital Design &amp; Growth Studio</title>
+  <meta name="description" content="AI-first design studio. UI/UX, web builds, Meta Ads, short-form video and dropshipping that convert.">
+  <meta name="theme-color" content="#08080a">
+
+  <!-- Brand: favicon / home-screen icon / share card -->
+  <link rel="icon" href="./brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="./brand/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./brand/logo-192.png">
+  <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png">
+  <link rel="manifest" href="./brand/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI KE JUGAADU">
+  <meta property="og:url" content="https://iveerdavinder-hub.github.io/portfolio/">
+  <link rel="canonical" href="https://iveerdavinder-hub.github.io/portfolio/">
+  <meta property="og:title" content="AI KE JUGAADU — Digital Design &amp; Growth Studio">
+  <meta property="og:description" content="AI-first design for ambitious brands. UI/UX, web builds, Meta Ads and short-form video.">
+  <meta property="og:image" content="https://iveerdavinder-hub.github.io/portfolio/brand/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI KE JUGAADU — Digital Design &amp; Growth Studio">
+  <meta name="twitter:description" content="AI-first design for ambitious brands. UI/UX, web builds, Meta Ads and short-form video.">
+  <meta name="twitter:image" content="https://iveerdavinder-hub.github.io/portfolio/brand/og-cover.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: "Anton", sans-serif;
+      --font-sans: "Onest", sans-serif;
+
+      --background: #08080a;
+      --foreground: #f3f1ea;
+      --surface: #111114;
+      --surface-2: #17171b;
+      --muted: #807f78;
+      --line: rgba(243, 241, 234, 0.1);
+      --line-strong: rgba(243, 241, 234, 0.22);
+      --accent: #ff3b1d;
+      --accent-2: #ff6a3d;
+
+      --gutter: 2.5rem;
+      --section: 9rem;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background: #08080a;
+      color-scheme: dark;
+    }
+
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    @media (max-width: 640px) {
+      html { font-size: 4.444444vw; }
+      :root { --gutter: 16px; }
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    ::-moz-selection {
+      background: #ff3b1d;
+      color: #08080a;
+    }
+
+    ::selection {
+      background: #ff3b1d;
+      color: #08080a;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    a, button {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    main {
+      position: relative;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Typography helpers */
+    .t-display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: -0.01em; }
+    .t-eyebrow {
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .eyebrow-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* 1) Preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      padding: var(--gutter);
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .preloader {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    }
+
+    .preloader-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -10;
+      background: var(--background);
+    }
+
+    .preloader-brand {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      transition: opacity 300ms ease-out;
+    }
+
+    .preloader-count {
+      font-family: var(--font-display);
+      font-size: 7.5rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--foreground);
+      transition: opacity 300ms ease-out;
+    }
+
+    .preloader-count span {
+      color: var(--accent);
+    }
+
+    .preloader.is-fading .preloader-brand,
+    .preloader.is-fading .preloader-count {
+      opacity: 0;
+    }
+
+    .preloader.is-wiped {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* 2) SiteNav */
+    .site-header {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .site-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem var(--gutter);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-badge {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line-strong);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand-text {
+      display: none;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .nav-brand-text { display: inline-block; }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      transition: color 250ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -0.25rem;
+      left: 0;
+      height: 1px;
+      width: 0;
+      background: var(--accent);
+      transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover {
+      color: var(--foreground);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .burger-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+
+    @media (min-width: 768px) {
+      .burger-btn { display: none; }
+    }
+
+    .burger-bar {
+      height: 0.125rem;
+      width: 1.5rem;
+      background: var(--foreground);
+      transition: transform 300ms ease, opacity 200ms ease;
+    }
+
+    .burger-btn.is-open .burger-bar:nth-child(1) {
+      transform: translateY(0.5rem) rotate(45deg);
+    }
+    .burger-btn.is-open .burger-bar:nth-child(2) {
+      opacity: 0;
+    }
+    .burger-btn.is-open .burger-bar:nth-child(3) {
+      transform: translateY(-0.5rem) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 49;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+      padding-inline: var(--gutter);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 450ms ease-out;
+    }
+
+    .mobile-menu.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-menu { display: none; }
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(48px);
+      transition: transform 420ms ease-out, opacity 420ms ease-out;
+    }
+
+    .mobile-menu.is-open a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3) Hero */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100svh;
+      overflow: hidden;
+    }
+
+    /* Portrait column — the bare cut-out floats over the wordmark */
+    .hero-portrait-col {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 86vh;
+      width: 80vw;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) { .hero-portrait-col { width: 48vw; } }
+    @media (min-width: 1024px) { .hero-portrait-col { width: 36vw; } }
+
+    /* Warm backlight that breathes behind the silhouette */
+    .hero-portrait-col::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 2%;
+      width: 142%;
+      height: 76%;
+      transform: translateX(-50%) scale(0.96);
+      z-index: 1;
+      border-radius: 50%;
+      background: radial-gradient(
+        50% 50% at 50% 45%,
+        rgba(255, 214, 190, 0.34) 0%,
+        rgba(255, 132, 84, 0.14) 44%,
+        transparent 72%
+      );
+      mix-blend-mode: screen;
+      filter: blur(34px);
+      opacity: 0;
+      animation: heroHalo 9s ease-in-out 2600ms infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes heroHalo {
+      0%   { opacity: 0;    transform: translateX(-50%) scale(0.94); }
+      40%  { opacity: 0.72; transform: translateX(-50%) scale(1); }
+      100% { opacity: 0.34; transform: translateX(-50%) scale(1.06); }
+    }
+
+    /* No frame: reveal the figure, then let it breathe */
+    .hero-portrait-col .liquid-fig {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - min(70%, 43vh));
+      width: min(140%, 86vh);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      z-index: 2;
+      overflow: visible;
+      background: none;
+      animation:
+        heroRise 1600ms cubic-bezier(0.16, 1, 0.3, 1) 2450ms both,
+        heroFloat 10s ease-in-out 4100ms infinite alternate;
+    }
+
+    /* Shadow follows the silhouette, not the frame */
+    .hero-portrait-col .liquid-media {
+      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.66));
+    }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translate3d(0, 40px, 0) scale(1.04); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes heroFloat {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(0, -9px, 0); }
+    }
+
+    .hero-gradient-base {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 20;
+      height: 26vh;
+      background: linear-gradient(to bottom, transparent, #08080a);
+      pointer-events: none;
+    }
+
+    .hero-giant-name {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 10;
+      transform: translateY(6%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.78;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      font-size: 13rem;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .hero-giant-name { font-size: 28rem; }
+    }
+
+    .hero-name-line {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .hero-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-letter.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: var(--gutter);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      opacity: 0;
+      transition: opacity 520ms ease-out;
+    }
+
+    .hero-scroll-cue.is-revealed { opacity: 1; }
+
+    .hero-scroll-rule {
+      width: 2.5rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* LiquidImage */
+    .liquid-fig {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
+    .liquid-fig:not(.is-bare) {
+      background: radial-gradient(130% 130% at 30% 15%, var(--surface-2), var(--background));
+    }
+
+    .liquid-fig svg.liquid-svg {
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .liquid-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -o-object-fit: cover;
+         object-fit: cover;
+      pointer-events: auto;
+    }
+
+    .liquid-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 120% at 50% 120%, color-mix(in srgb, #08080a 70%, transparent), transparent 60%);
+      pointer-events: none;
+    }
+
+    /* 4) Marquee */
+    .marquee-sec {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: -moz-max-content;
+      width: max-content;
+      flex-wrap: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .marquee-dot {
+      margin-inline: 2rem;
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Common section styles & line-by-line reveals */
+    .sec {
+      padding: var(--section) var(--gutter);
+    }
+
+    .sec-head-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .sec-head-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .sec-h2 {
+      margin-top: 1.5rem;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      font-size: 3.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .sec-h2--xl { font-size: 5rem; }
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .line-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(110%);
+      transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1), opacity 850ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .in-view .line-inner,
+    .line-inner.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1), opacity 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 5) Team (3 profiles, Prince first as leader) */
+    .team-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem var(--gutter);
+    }
+
+    @media (min-width: 768px) {
+      .team-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .team-card-media {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      border-radius: 0.125rem;
+    }
+
+    .team-card-meta {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .team-name {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: color 340ms ease-out;
+    }
+
+    .group:hover .team-name {
+      color: var(--accent);
+    }
+
+    .team-role-badge {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    .team-skills {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* 6) Technologies & Principles 2-col */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem var(--gutter);
+    }
+
+    @media (min-width: 1024px) {
+      .story-grid { grid-template-columns: repeat(12, 1fr); }
+      .story-left { grid-column: span 6; }
+      .story-right { grid-column: span 6; padding-top: 0.5rem; }
+    }
+
+    .story-lead {
+      margin-top: 2rem;
+      max-width: 46ch;
+      font-size: 1.375rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .principles-list li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      -moz-column-gap: 1.5rem;
+           column-gap: 1.5rem;
+      border-top: 1px solid var(--line);
+      padding: 2rem 0;
+    }
+
+    .principles-list li:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .principle-idx {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .principle-title {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .principle-copy {
+      margin-top: 0.75rem;
+      max-width: 44ch;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* 7) Services (Ventures 2-col staggered LiquidImage grid) */
+    .ventures-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4rem var(--gutter);
+    }
+
+    .ventures-grid > li {
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .uiux-board { padding: 0.6rem; gap: 0.45rem; }
+      .uiux-panel, .uiux-mobile { padding: 0.5rem; height: 100%; overflow: hidden; transform: none; }
+      .uiux-topbar { padding-bottom: 0.25rem; }
+      .uiux-kpis { margin-top: 0.35rem; gap: 0.3rem; }
+      .uiux-kpi { padding: 0.35rem; }
+      .uiux-kpi-num { font-size: 1rem; }
+      .uiux-kpi-lbl { font-size: 0.5rem; letter-spacing: 0.06em; }
+      .uiux-chart { margin-top: 0.35rem; padding: 0.35rem; }
+      .uiux-bars { height: 2rem; gap: 0.2rem; }
+      .uiux-wire-box { margin-top: 0.3rem; padding: 0.35rem; }
+      .uiux-wire-line { height: 0.28rem; margin-bottom: 0.22rem; }
+      .uiux-chip { font-size: 0.48rem; letter-spacing: 0.06em; }
+      .uiux-cta-pill { margin-top: 0.3rem; font-size: 0.48rem; padding: 0.28rem 0.35rem; letter-spacing: 0.06em; }
+      .meta-board { padding: 0.6rem; }
+      .meta-panel { padding: 0.5rem; }
+      .meta-kpis { gap: 0.3rem; margin-top: 0.35rem; }
+      .meta-kpi { padding: 0.35rem; }
+      .meta-kpi-val { font-size: 1rem; }
+      .meta-kpi-lbl { font-size: 0.48rem; letter-spacing: 0.06em; }
+      .meta-rows { margin-top: 0.35rem; gap: 0.28rem; }
+      .meta-row { padding: 0.35rem 0.45rem; font-size: 0.56rem; }
+    }
+
+    @media (min-width: 768px) {
+      .ventures-grid { grid-template-columns: repeat(2, 1fr); }
+      .ventures-grid li:nth-child(even) { margin-top: 6rem; }
+    }
+
+    .venture-media {
+      aspect-ratio: 16 / 11;
+      width: 100%;
+      border-radius: 0.125rem;
+    }
+
+    /* UI/UX Design Showcase inside Service 1 */
+    .uiux-board {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      background: radial-gradient(120% 120% at 20% 15%, #1c1c22 0%, #0b0b0e 70%, #08080a 100%);
+      border: 1px solid var(--line);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 1rem;
+      overflow: hidden;
+    }
+
+    .uiux-panel,
+    .uiux-mobile {
+      min-width: 0;
+    }
+
+    .uiux-panel {
+      background: #121216;
+      border: 1px solid rgba(243, 241, 234, 0.12);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .uiux-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(243, 241, 234, 0.08);
+      padding-bottom: 0.6rem;
+    }
+
+    .uiux-dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .uiux-dots span {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 9999px;
+      background: rgba(243, 241, 234, 0.22);
+    }
+
+    .uiux-dots span:first-child {
+      background: var(--accent);
+    }
+
+    .uiux-chip {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .uiux-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .uiux-kpi {
+      min-width: 0;
+      background: #18181d;
+      border: 1px solid rgba(243, 241, 234, 0.08);
+      border-radius: 0.375rem;
+      padding: 0.65rem;
+    }
+
+    .uiux-kpi-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--foreground);
+    }
+
+    .uiux-kpi-num.is-accent {
+      color: var(--accent);
+    }
+
+    .uiux-kpi-lbl {
+      margin-top: 0.25rem;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .uiux-chart {
+      margin-top: 0.75rem;
+      background: #0e0e12;
+      border: 1px solid rgba(243, 241, 234, 0.06);
+      border-radius: 0.375rem;
+      padding: 0.65rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .uiux-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.4rem;
+      height: 4.5rem;
+    }
+
+    .uiux-bars span {
+      flex: 1;
+      background: rgba(243, 241, 234, 0.14);
+      border-radius: 0.2rem 0.2rem 0 0;
+    }
+
+    .uiux-bars span.is-hot {
+      background: var(--accent);
+    }
+
+    .uiux-mobile {
+      background: #141418;
+      border: 1px solid rgba(243, 241, 234, 0.14);
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateY(0.5rem);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .uiux-wire-box {
+      border: 1px dashed rgba(243, 241, 234, 0.2);
+      border-radius: 0.375rem;
+      padding: 0.55rem;
+      margin-top: 0.55rem;
+    }
+
+    .uiux-wire-line {
+      height: 0.38rem;
+      border-radius: 9999px;
+      background: rgba(243, 241, 234, 0.18);
+      margin-bottom: 0.35rem;
+    }
+
+    .uiux-wire-line.short {
+      width: 60%;
+      margin-bottom: 0;
+      background: rgba(243, 241, 234, 0.1);
+    }
+
+    .uiux-cta-pill {
+      margin-top: 0.65rem;
+      background: var(--accent);
+      color: #08080a;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      text-align: center;
+      padding: 0.45rem 0.6rem;
+      border-radius: 9999px;
+    }
+
+    /* Meta Ads Results Board inside Service 2 */
+    .meta-board {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      background: radial-gradient(120% 120% at 80% 15%, #1d1414 0%, #0b0b0e 65%, #08080a 100%);
+      border: 1px solid var(--line);
+      padding: 1.5rem;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .meta-panel {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      background: #121216;
+      border: 1px solid rgba(243, 241, 234, 0.12);
+      border-radius: 0.5rem;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .meta-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .meta-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      background: rgba(255, 59, 29, 0.12);
+      border: 1px solid rgba(255, 59, 29, 0.3);
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .meta-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.7rem;
+    }
+
+    .meta-kpi {
+      min-width: 0;
+      background: #18181d;
+      border: 1px solid rgba(243, 241, 234, 0.08);
+      border-radius: 0.375rem;
+      padding: 0.65rem;
+    }
+
+    .meta-kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--foreground);
+    }
+
+    .meta-kpi-val.is-accent {
+      color: var(--accent);
+    }
+
+    .meta-kpi-lbl {
+      margin-top: 0.25rem;
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .meta-rows {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: #0e0e12;
+      border: 1px solid rgba(243, 241, 234, 0.07);
+      border-radius: 0.375rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.72rem;
+    }
+
+    .meta-row-name {
+      color: var(--foreground);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta-row-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-row-roas {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Video Editing / NLE board inside Service 3 */
+    .edit-board {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      background: radial-gradient(120% 120% at 25% 10%, #17171d 0%, #0b0b0e 68%, #08080a 100%);
+      border: 1px solid var(--line);
+      padding: 1.15rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 2.6rem;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 0.6rem;
+      overflow: hidden;
+    }
+
+    .edit-monitor {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .edit-monitor-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .edit-chip {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .edit-chip--live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--accent);
+      background: rgba(255, 59, 29, 0.12);
+      border: 1px solid rgba(255, 59, 29, 0.3);
+      border-radius: 9999px;
+      padding: 0.14rem 0.5rem;
+    }
+
+    .edit-chip--live::before {
+      content: "";
+      width: 0.32rem;
+      height: 0.32rem;
+      border-radius: 9999px;
+      background: var(--accent);
+    }
+
+    .edit-tc {
+      margin-left: auto;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      font-variant-numeric: tabular-nums;
+      color: var(--foreground);
+      white-space: nowrap;
+    }
+
+    .edit-frame {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 0.375rem;
+      border: 1px solid rgba(243, 241, 234, 0.12);
+      background: #08080a;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .edit-frame-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -o-object-fit: cover;
+         object-fit: cover;
+      filter: grayscale(1) contrast(1.1) brightness(0.95);
+    }
+
+    .edit-frame-fallback {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(58% 76% at 68% 38%, rgba(243, 241, 234, 0.26), transparent 62%),
+        radial-gradient(90% 90% at 50% 120%, rgba(0, 0, 0, 0.85), transparent 60%),
+        linear-gradient(125deg, #303036 0%, #131317 48%, #060608 100%);
+    }
+
+    .edit-frame-fallback::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0 1px, transparent 1px 3px);
+      opacity: 0.3;
+    }
+
+    .edit-bar {
+      position: absolute;
+      inset-inline: 0;
+      height: 6.5%;
+      background: #000;
+      pointer-events: none;
+    }
+
+    .edit-bar--top { top: 0; }
+    .edit-bar--bottom { bottom: 0; }
+
+    .edit-safe {
+      position: absolute;
+      inset: 13% 10%;
+      border: 1px dashed rgba(243, 241, 234, 0.16);
+      pointer-events: none;
+    }
+
+    .edit-grade {
+      position: absolute;
+      left: 0.5rem;
+      top: calc(6.5% + 0.45rem);
+      font-size: 0.5rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--foreground);
+      background: rgba(8, 8, 10, 0.76);
+      border: 1px solid rgba(243, 241, 234, 0.16);
+      border-radius: 9999px;
+      padding: 0.16rem 0.45rem;
+    }
+
+    .edit-timeline {
+      grid-column: 1;
+      grid-row: 2;
+      position: relative;
+      min-width: 0;
+      background: #0e0e12;
+      border: 1px solid rgba(243, 241, 234, 0.09);
+      border-radius: 0.375rem;
+      padding: 0.4rem 0.5rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .edit-ruler {
+      height: 0.42rem;
+      margin-bottom: 0.06rem;
+      border-bottom: 1px solid rgba(243, 241, 234, 0.1);
+      background: repeating-linear-gradient(90deg, rgba(243, 241, 234, 0.3) 0 1px, transparent 1px 9.5%);
+      opacity: 0.75;
+    }
+
+    .edit-track {
+      display: grid;
+      grid-template-columns: 1.1rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .edit-track-name {
+      font-size: 0.5rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .edit-lane {
+      position: relative;
+      height: 0.85rem;
+      border-radius: 0.15rem;
+      background: rgba(243, 241, 234, 0.04);
+      overflow: hidden;
+    }
+
+    .edit-clip {
+      position: absolute;
+      top: 0.09rem;
+      bottom: 0.09rem;
+      border-radius: 0.12rem;
+      border: 1px solid rgba(243, 241, 234, 0.13);
+      background: linear-gradient(180deg, #33333b, #1c1c22);
+    }
+
+    .edit-clip--title {
+      background: linear-gradient(180deg, rgba(255, 59, 29, 0.42), rgba(255, 59, 29, 0.16));
+      border-color: rgba(255, 59, 29, 0.45);
+    }
+
+    .edit-clip--hot {
+      background: linear-gradient(180deg, #ff5a3a, #c22c12);
+      border-color: rgba(255, 90, 58, 0.55);
+    }
+
+    .edit-wave {
+      position: absolute;
+      inset: 0.14rem 0.22rem;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .edit-wave span {
+      flex: 1;
+      min-width: 1px;
+      border-radius: 9999px;
+      background: rgba(243, 241, 234, 0.3);
+    }
+
+    .edit-playhead {
+      position: absolute;
+      top: 0.4rem;
+      bottom: 0.45rem;
+      left: 46%;
+      width: 1px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(255, 59, 29, 0.7);
+      pointer-events: none;
+    }
+
+    .edit-playhead::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -3px;
+      width: 7px;
+      height: 0.32rem;
+      background: var(--accent);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .edit-rail {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.26rem;
+      padding: 0.28rem;
+      min-height: 0;
+      background: #121216;
+      border: 1px solid rgba(243, 241, 234, 0.1);
+      border-radius: 0.375rem;
+    }
+
+    .edit-tool {
+      width: 100%;
+      flex: 1 1 0;
+      min-height: 0;
+      max-height: 2.1rem;
+      display: grid;
+      place-items: center;
+      border-radius: 0.2rem;
+      color: var(--muted);
+      background: rgba(243, 241, 234, 0.05);
+      overflow: hidden;
+    }
+
+    .edit-tool svg {
+      width: 0.72rem;
+      height: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    .edit-tool.is-active {
+      color: #08080a;
+      background: var(--accent);
+    }
+
+    .edit-rail-spacer {
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .edit-board {
+        padding: 0.6rem;
+        gap: 0.4rem;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto auto;
+      }
+      .edit-monitor { gap: 0.25rem; }
+      .edit-monitor-bar { gap: 0.25rem; }
+      .edit-chip { font-size: 0.42rem; letter-spacing: 0.06em; }
+      .edit-chip--live { padding: 0.1rem 0.32rem; }
+      .edit-tc { font-size: 0.42rem; letter-spacing: 0.04em; }
+      .edit-grade { font-size: 0.38rem; padding: 0.1rem 0.3rem; left: 0.3rem; letter-spacing: 0.08em; }
+      .edit-timeline { padding: 0.28rem 0.32rem 0.32rem; gap: 0.18rem; }
+      .edit-ruler { height: 0.26rem; }
+      .edit-track { grid-template-columns: 0.62rem minmax(0, 1fr); gap: 0.18rem; }
+      .edit-track-name { font-size: 0.34rem; }
+      .edit-lane { height: 0.55rem; }
+      .edit-rail {
+        grid-column: 1;
+        grid-row: 3;
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: space-between;
+        padding: 0.2rem;
+        gap: 0.16rem;
+      }
+      .edit-tool { width: auto; flex: 1 1 0; height: 1.1rem; max-height: none; }
+      .edit-tool svg { width: 0.48rem; height: 0.48rem; }
+      .edit-rail-spacer { display: none; }
+      .edit-wave { gap: 1px; }
+    }
+
+    /* Dropshipping & Page Handling board inside Service 4 */
+    .shop-board {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      background: radial-gradient(120% 120% at 76% 12%, #1a1a21 0%, #0b0b0e 68%, #08080a 100%);
+      border: 1px solid var(--line);
+      padding: 1.15rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 0.7rem;
+      overflow: hidden;
+    }
+
+    .shop-panel {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #121216;
+      border: 1px solid rgba(243, 241, 234, 0.12);
+      border-radius: 0.5rem;
+      padding: 0.9rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .shop-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(243, 241, 234, 0.08);
+      padding-bottom: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .shop-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 0;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shop-brand-dot {
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .shop-avatar {
+      display: grid;
+      place-items: center;
+      width: 1.3rem;
+      height: 1.3rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      border: 1px solid var(--line-strong);
+      font-size: 0.42rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--foreground);
+    }
+
+    .shop-live {
+      flex-shrink: 0;
+      font-size: 0.52rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      background: rgba(255, 59, 29, 0.12);
+      border: 1px solid rgba(255, 59, 29, 0.3);
+      border-radius: 9999px;
+      padding: 0.14rem 0.45rem;
+    }
+
+    .shop-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .shop-kpi {
+      min-width: 0;
+      background: #18181d;
+      border: 1px solid rgba(243, 241, 234, 0.08);
+      border-radius: 0.375rem;
+      padding: 0.55rem 0.6rem;
+    }
+
+    .shop-kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--foreground);
+    }
+
+    .shop-kpi-val.is-accent {
+      color: var(--accent);
+    }
+
+    .shop-kpi-lbl {
+      margin-top: 0.24rem;
+      font-size: 0.52rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shop-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      margin-top: 0.7rem;
+      min-height: 0;
+    }
+
+    .shop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      min-width: 0;
+      background: #0e0e12;
+      border: 1px solid rgba(243, 241, 234, 0.07);
+      border-radius: 0.375rem;
+      padding: 0.48rem 0.6rem;
+      font-size: 0.64rem;
+    }
+
+    .shop-row-name {
+      min-width: 0;
+      color: var(--foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shop-row-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shop-status {
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.12rem 0.4rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(243, 241, 234, 0.16);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .shop-status.is-live {
+      color: var(--accent);
+      border-color: rgba(255, 59, 29, 0.34);
+      background: rgba(255, 59, 29, 0.1);
+    }
+
+    .shop-foot {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.6rem;
+      border-top: 1px solid rgba(243, 241, 234, 0.08);
+      padding-top: 0.5rem;
+      flex-shrink: 0;
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shop-check {
+      display: grid;
+      place-items: center;
+      width: 0.7rem;
+      height: 0.7rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background: rgba(255, 59, 29, 0.16);
+      border: 1px solid rgba(255, 59, 29, 0.34);
+      color: var(--accent);
+      font-size: 0.4rem;
+      line-height: 1;
+    }
+
+    .shop-page-stats {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .shop-page-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .shop-page-num {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      line-height: 1;
+      color: var(--foreground);
+    }
+
+    .shop-page-num.is-accent {
+      color: var(--accent);
+    }
+
+    .shop-page-lbl {
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .shop-spark {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.22rem;
+      height: 2.4rem;
+      margin-top: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .shop-spark span {
+      flex: 1;
+      border-radius: 0.15rem 0.15rem 0 0;
+      background: rgba(243, 241, 234, 0.14);
+    }
+
+    .shop-spark span.is-hot {
+      background: var(--accent);
+    }
+
+    .shop-queue {
+      display: flex;
+      flex-direction: column;
+      gap: 0.34rem;
+      margin-top: 0.75rem;
+      min-height: 0;
+    }
+
+    .shop-queue-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 0;
+      background: #0e0e12;
+      border: 1px solid rgba(243, 241, 234, 0.07);
+      border-radius: 0.3rem;
+      padding: 0.32rem 0.42rem;
+      font-size: 0.54rem;
+      color: var(--muted);
+    }
+
+    .shop-queue-dot {
+      width: 0.26rem;
+      height: 0.26rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .shop-queue-dot.is-muted {
+      background: rgba(243, 241, 234, 0.28);
+    }
+
+    .shop-queue-name {
+      min-width: 0;
+      color: var(--foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shop-queue-time {
+      margin-left: auto;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Denser variant while the service grid is still two columns but narrow */
+    @media (min-width: 641px) and (max-width: 900px) {
+      .shop-board { padding: 0.8rem; gap: 0.5rem; }
+      .shop-panel { padding: 0.6rem; }
+      .shop-kpi-val { font-size: 1.05rem; }
+      .shop-kpi { padding: 0.42rem 0.46rem; }
+      .shop-rows { margin-top: 0.45rem; gap: 0.3rem; }
+      .shop-row { padding: 0.36rem 0.46rem; font-size: 0.56rem; }
+      .shop-foot { margin-top: 0.4rem; padding-top: 0.35rem; font-size: 0.44rem; }
+      .shop-page-num { font-size: 1.15rem; }
+      .shop-page-stats { margin-top: 0.5rem; }
+      .shop-spark { height: 1.85rem; margin-top: 0.55rem; }
+      .shop-queue { margin-top: 0.5rem; gap: 0.28rem; }
+      .shop-queue-item { font-size: 0.46rem; padding: 0.26rem 0.34rem; }
+    }
+
+    @media (max-width: 640px) {
+      .shop-board {
+        padding: 0.6rem;
+        gap: 0.4rem;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      }      .shop-panel { padding: 0.5rem; border-radius: 0.35rem; }
+      .shop-topbar { gap: 0.25rem; padding-bottom: 0.3rem; }
+      .shop-brand { font-size: 0.4rem; gap: 0.24rem; letter-spacing: 0.05em; }
+      .shop-brand-dot { width: 0.24rem; height: 0.24rem; }
+      .shop-avatar { width: 0.8rem; height: 0.8rem; font-size: 0.26rem; }
+      .shop-live { font-size: 0.34rem; padding: 0.06rem 0.24rem; letter-spacing: 0.05em; }
+      .shop-kpis { gap: 0.24rem; margin-top: 0.4rem; }
+      .shop-kpi { padding: 0.3rem 0.32rem; border-radius: 0.25rem; }
+      .shop-kpi-val { font-size: 0.78rem; }
+      .shop-kpi-lbl { font-size: 0.3rem; letter-spacing: 0.03em; margin-top: 0.16rem; }
+      .shop-rows { gap: 0.22rem; margin-top: 0.4rem; }
+      .shop-row { padding: 0.26rem 0.32rem; font-size: 0.38rem; gap: 0.24rem; border-radius: 0.25rem; }
+      .shop-row-meta { gap: 0.26rem; }
+      .shop-status { font-size: 0.28rem; padding: 0.05rem 0.22rem; letter-spacing: 0.02em; }
+      .shop-foot { font-size: 0.28rem; margin-top: 0.32rem; padding-top: 0.28rem; gap: 0.2rem; letter-spacing: 0.04em; }
+      .shop-check { width: 0.46rem; height: 0.46rem; font-size: 0.26rem; }
+      .shop-page-stats { gap: 0.4rem; margin-top: 0.42rem; }
+      .shop-page-num { font-size: 0.8rem; }
+      .shop-page-lbl { font-size: 0.28rem; letter-spacing: 0.03em; }
+      .shop-spark { height: 1.4rem; gap: 0.12rem; margin-top: 0.42rem; }
+      .shop-queue { gap: 0.2rem; margin-top: 0.4rem; }
+      .shop-queue-item { font-size: 0.32rem; padding: 0.2rem 0.26rem; gap: 0.24rem; border-radius: 0.22rem; }
+      .shop-queue-dot { width: 0.16rem; height: 0.16rem; }
+    }
+
+    .venture-row {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .venture-name {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: color 340ms ease-out;
+    }
+
+    .group:hover .venture-name {
+      color: var(--accent);
+    }
+
+    .venture-blurb {
+      margin-top: 0.5rem;
+      max-width: 42ch;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .venture-right {
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .venture-outcome {
+      margin-top: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    .venture-cat {
+      margin-top: 0.75rem;
+    }
+
+    /* 8) Impact & About */
+    .impact-dl {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 640px) {
+      .impact-dl { grid-template-columns: repeat(2, 1fr); }
+      .impact-dl > div:nth-child(even) {
+        border-left: 1px solid var(--line);
+        padding-left: 2rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .impact-dl { grid-template-columns: repeat(4, 1fr); }
+      .impact-dl > div {
+        padding: 3rem 0;
+      }
+      .impact-dl > div:not(:nth-child(4n + 1)) {
+        border-left: 1px solid var(--line);
+        padding-left: 2rem;
+      }
+    }
+
+    .impact-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-bottom: 1px solid var(--line);
+      padding: 2.5rem 0;
+    }
+
+    .impact-val {
+      font-family: var(--font-display);
+      font-size: 7.5rem;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      transition: color 340ms ease-out;
+    }
+
+    .impact-cell:hover .impact-val {
+      color: var(--accent);
+    }
+
+    .impact-dt {
+      max-width: 20ch;
+      font-size: 1.0625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    /* Voices */
+    .voices-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--gutter);
+    }
+
+    @media (min-width: 1024px) {
+      .voices-grid { grid-template-columns: repeat(12, 1fr); }
+      .voices-left { grid-column: span 5; }
+      .voices-right { grid-column: span 7; }
+    }
+
+    .voice-btn {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      border-top: 1px solid var(--line);
+      padding: 1.75rem 0;
+      text-align: left;
+    }
+
+    .voices-left li:last-child .voice-btn {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .voice-idx {
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .voice-btn.is-active .voice-idx { color: var(--accent); }
+
+    .voice-name {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      transition: color 250ms ease;
+    }
+
+    .voice-btn.is-active .voice-name { color: var(--foreground); }
+
+    .voice-role {
+      margin-top: 0.25rem;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .voice-rule {
+      margin-left: auto;
+      height: 1px;
+      width: 0;
+      background: var(--accent);
+      transition: width 340ms cubic-bezier(0.16, 1, 0.3, 1);
+      align-self: center;
+    }
+
+    .voice-btn.is-active .voice-rule { width: 2.5rem; }
+
+    .voice-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .voice-panel { grid-template-columns: 1fr auto; }
+    }
+
+    .voice-quote-box { order: 2; }
+    .voice-portrait-box { order: 1; width: 100%; }
+
+    @media (min-width: 640px) {
+      .voice-quote-box { order: 1; }
+      .voice-portrait-box { order: 2; width: 16rem; }
+    }
+
+    .voice-quote {
+      max-width: 30ch;
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+    }
+
+    .voice-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: transform 520ms cubic-bezier(0.165, 0.84, 0.44, 1), opacity 520ms cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .voice-word.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 9) ContactFooter */
+    .contact-footer {
+      padding-top: var(--section);
+      padding-inline: var(--gutter);
+    }
+
+    .email-link {
+      margin-top: 3rem;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      word-break: break-all;
+      transition: transform 340ms ease-out, color 340ms ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .email-link { font-size: 5rem; gap: 1rem; }
+    }
+
+    .email-link:hover {
+      transform: translateX(14px);
+      color: var(--accent);
+    }
+
+    .email-arrow { color: var(--accent); }
+
+    .footer-bar {
+      margin-top: var(--section);
+      border-top: 1px solid var(--line);
+      padding: 3rem 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .footer-bar { grid-template-columns: repeat(12, 1fr); }
+      .footer-left { grid-column: span 6; }
+      .footer-mid { grid-column: span 3; }
+      .footer-right { grid-column: span 3; text-align: right; }
+    }
+
+    .footer-sig {
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-sub {
+      margin-top: 1rem;
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.0625rem;
+      color: var(--muted);
+      transition: color 250ms ease;
+    }
+
+    .social-rule {
+      height: 1px;
+      width: 0;
+      background: var(--accent);
+      transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .social-icon {
+      display: block;
+      width: 1.0625rem;
+      height: 1.0625rem;
+      flex-shrink: 0;
+      fill: currentColor;
+      transition: fill 220ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .social-link:hover,
+    .social-link:focus-visible {
+      color: var(--foreground);
+    }
+
+    .social-link:hover .social-rule,
+    .social-link:focus-visible .social-rule {
+      width: 1.5rem;
+    }
+
+    .social-link:hover .social-icon,
+    .social-link:focus-visible .social-icon {
+      transform: scale(1.08);
+    }
+
+    .social-link:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    /* Each mark picks up its platform colour on hover or keyboard focus */
+    .social-link--ig:hover .social-icon,
+    .social-link--ig:focus-visible .social-icon {
+      fill: url(#ig-mark);
+    }
+
+    .social-link--yt:hover .social-icon,
+    .social-link--yt:focus-visible .social-icon {
+      fill: #ff0000;
+    }
+
+    .social-link--x:hover .social-icon,
+    .social-link--x:focus-visible .social-icon {
+      fill: #ffffff;
+    }
+
+    .social-link--fb:hover .social-icon,
+    .social-link--fb:focus-visible .social-icon {
+      fill: #1877f2;
+    }
+
+    /* Enquiry form */
+    .start-sec { padding-top: 0; scroll-margin-top: 6.5rem; }
+
+    .lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.75rem;
+      background: #0c0c0f;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+    }
+
+    .lead-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .lead-row { grid-template-columns: 1fr; }
+    }
+
+    .lead-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+
+    .lead-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .lead-label span { color: var(--accent); }
+
+    .lead-input,
+    .lead-select,
+    .lead-textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 0.7rem 0.8rem;
+      background: #131317;
+      border: 1px solid var(--line);
+      border-radius: 0.375rem;
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 200ms ease, background 200ms ease;
+    }
+
+    .lead-input::-moz-placeholder, .lead-textarea::-moz-placeholder { color: rgba(128, 127, 120, 0.72); }
+
+    .lead-input::placeholder,
+    .lead-textarea::placeholder { color: rgba(128, 127, 120, 0.72); }
+
+    .lead-input:focus,
+    .lead-select:focus,
+    .lead-textarea:focus {
+      background: #16161b;
+      border-color: rgba(255, 59, 29, 0.6);
+    }
+
+    .lead-input:focus-visible,
+    .lead-select:focus-visible,
+    .lead-textarea:focus-visible {
+      outline: 2px solid rgba(255, 59, 29, 0.45);
+      outline-offset: 1px;
+    }
+
+    .lead-input[aria-invalid="true"],
+    .lead-textarea[aria-invalid="true"] { border-color: var(--accent); }
+
+    .lead-select { -webkit-appearance: none; -moz-appearance: none; appearance: none; cursor: pointer; }
+
+    .lead-textarea {
+      min-height: 7rem;
+      resize: vertical;
+    }
+
+    .lead-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .lead-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+      padding: 0.9rem 1.25rem;
+      background: var(--accent);
+      border: 0;
+      border-radius: 0.5rem;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 200ms ease, opacity 200ms ease;
+    }
+
+    .lead-submit:hover { background: var(--accent-2); }
+
+    .lead-submit:disabled {
+      opacity: 0.55;
+      cursor: progress;
+    }
+
+    .lead-status {
+      min-height: 1.3rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .lead-status a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+    .lead-status.is-ok { color: #8fd694; }
+    .lead-status.is-err { color: var(--accent); }
+
+    .start-assure {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .start-assure li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .start-assure li::before {
+      content: "→";
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    /* 10) Cinematic layer — grain, vignette, drift, light sweep */
+    .cine-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cine-grain {
+      position: absolute;
+      inset: -60%;
+      opacity: 0.055;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 160px 160px;
+      animation: cineGrain 0.9s steps(4) infinite;
+      will-change: transform;
+    }
+
+    @keyframes cineGrain {
+      0%   { transform: translate3d(0, 0, 0); }
+      25%  { transform: translate3d(-3%, 2%, 0); }
+      50%  { transform: translate3d(2%, -3%, 0); }
+      75%  { transform: translate3d(-2%, -2%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .cine-vignette-fx {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(118% 92% at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.46) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.16), transparent 11%, transparent 89%, rgba(0, 0, 0, 0.2));
+    }
+
+    /* Slow camera drift on photographic media (Ken Burns) */
+    @keyframes cineDrift {
+      from { transform: scale(1.015) translate3d(0, 0, 0); }
+      to   { transform: scale(1.08) translate3d(-1.2%, -1.8%, 0); }
+    }
+
+    .liquid-fig .liquid-media {
+      animation: cineDrift 26s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    /* Parallax depth in the hero */
+    .hero-portrait-col {
+      transform: translateX(-50%) translate3d(0, var(--py, 0px), 0);
+    }
+
+    .hero-giant-name {
+      transform: translateY(calc(6% + var(--py, 0px)));
+    }
+
+    /* Lens light sweep across service cards */
+    .venture-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(112deg, transparent 38%, rgba(243, 241, 234, 0.11) 50%, transparent 62%);
+      transform: translate3d(-130%, 0, 0);
+      transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .venture-media::after {
+      transform: translate3d(130%, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preloader { display: none !important; }
+      .marquee-track { animation: none !important; }
+      .hero-letter, .hero-scroll-cue,
+      .line-inner, .fade-up, .voice-word {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .cine-grain { animation: none !important; opacity: 0.035; }
+      .liquid-fig .liquid-media { animation: none !important; }
+      .hero-portrait-col::before { display: none !important; }
+      .hero-portrait-col .liquid-fig {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .venture-media::after { display: none !important; }
+      .hero-portrait-col { transform: translateX(-50%) !important; }
+      .hero-giant-name { transform: translateY(6%) !important; }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs"
+    }
+  }
+  </script>
+  <script type="module" crossorigin src="./assets/index-BhtV1gA-.js"></script>
+</head>
+<body>
+
+  <!-- Cinematic overlay: film grain + vignette -->
+  <div class="cine-overlay" aria-hidden="true">
+    <div class="cine-grain"></div>
+    <div class="cine-vignette-fx"></div>
+  </div>
+
+  <!-- 1) Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading AI KE JUGAADU">
+    <div class="preloader-bg"></div>
+    <div class="preloader-brand">AI KE JUGAADU</div>
+    <div class="preloader-count"><span id="preloadNum" style="color: var(--foreground);">0</span><span>%</span></div>
+  </div>
+
+  <!-- 2) SiteNav -->
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#top" class="nav-logo">
+        <span class="nav-badge">AKJ</span>
+        <span class="nav-brand-text">AI KE JUGAADU</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#team" class="nav-link">Team</a></li>
+        <li><a href="#technologies" class="nav-link">Technologies</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+    <a href="#team" style="transition-delay: 120ms">Team</a>
+    <a href="#technologies" style="transition-delay: 180ms">Technologies</a>
+    <a href="#services" style="transition-delay: 240ms">Services</a>
+    <a href="#about" style="transition-delay: 360ms">About</a>
+    <a href="#contact" style="transition-delay: 420ms">Contact</a>
+  </div>
+
+  <main>
+    <!-- 3) Hero -->
+    <section id="top" class="hero">
+      <!-- Portrait column (Prince, Team Leader) -->
+      <div class="hero-portrait-col" data-parallax="0.14">
+        <figure class="liquid-fig is-bare" role="img" aria-label="Prince — Team Leader at AI KE JUGAADU" data-liquid="30">
+          <svg class="liquid-svg" aria-hidden="true">
+            <filter id="liq-hero">
+              <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
+            </filter>
+          </svg>
+          <img
+            src="./team/prince-cutout.webp"
+            alt="Prince — Team Leader"
+            class="liquid-media"
+            style="object-position: center top;"
+            onerror="this.onerror=null; this.src='team/prince.jpg';"
+          >
+        </figure>
+      </div>
+
+      <div class="hero-gradient-base"></div>
+
+      <!-- Giant Surname / Agency Display -->
+      <h1 class="hero-giant-name" id="heroName" aria-label="AI KE JUGAADU" data-parallax="-0.1">
+        <span class="hero-name-line" data-letters="AI KE"></span>
+        <span class="hero-name-line" data-letters="JUGAADU"></span>
+      </h1>
+
+      <div class="hero-scroll-cue" id="heroScrollCue">
+        <span class="hero-scroll-rule"></span>
+        <span>Scroll to enter</span>
+      </div>
+    </section>
+
+    <!-- 4) Marquee -->
+    <section class="marquee-sec" aria-label="Operating capabilities">
+      <div class="marquee-track">
+        <span class="marquee-item">UI/UX Designing<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Web Designing<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Meta Ads<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Video Editing<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Dropshipping<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Page Handling<span class="marquee-dot"></span></span>
+
+        <span class="marquee-item" aria-hidden="true">UI/UX Designing<span class="marquee-dot"></span></span>
+        <span class="marquee-item" aria-hidden="true">Web Designing<span class="marquee-dot"></span></span>
+        <span class="marquee-item" aria-hidden="true">Meta Ads<span class="marquee-dot"></span></span>
+        <span class="marquee-item" aria-hidden="true">Video Editing<span class="marquee-dot"></span></span>
+        <span class="marquee-item" aria-hidden="true">Dropshipping<span class="marquee-dot"></span></span>
+        <span class="marquee-item" aria-hidden="true">Page Handling<span class="marquee-dot"></span></span>
+      </div>
+    </section>
+
+    <!-- 5) Team (Prince first as Leader, Guri, Raman) -->
+    <section id="team" class="sec">
+      <div class="sec-head-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Leadership &amp; Team</span></div>
+          <h2 class="sec-h2 sec-h2--xl" data-reveal-lines style="max-width: 16ch;">Meet the team.</h2>
+        </div>
+        <span class="t-eyebrow">03 / Specialists</span>
+      </div>
+
+      <ul class="team-grid">
+        <li class="fade-up" style="transition-delay: 0ms;">
+          <article class="group">
+            <figure class="liquid-fig team-card-media" role="img" aria-label="Prince — Team Leader" data-liquid="26">
+              <svg class="liquid-svg" aria-hidden="true">
+                <filter id="liq-prince">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
+                </filter>
+              </svg>
+              <img src="./team/prince.jpg" alt="Prince" class="liquid-media" style="object-position: center top;" onerror="this.onerror=null;this.src='team/prince.jpg';">
+              <div class="liquid-vignette"></div>
+            </figure>
+            <div class="team-card-meta">
+              <div>
+                <h3 class="team-name">Prince</h3>
+                <div class="team-skills">
+                  <span>UI/UX Designing</span>
+                  <span>Web Designing</span>
+                  <span>Meta Ads Manager</span>
+                  <span>E-commerce Handler</span>
+                </div>
+              </div>
+              <div class="team-role-badge">Team Leader</div>
+            </div>
+          </article>
+        </li>
+
+        <li class="fade-up" style="transition-delay: 110ms;">
+          <article class="group">
+            <figure class="liquid-fig team-card-media" role="img" aria-label="Guri — Creative & Ads" data-liquid="26">
+              <svg class="liquid-svg" aria-hidden="true">
+                <filter id="liq-guri">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
+                </filter>
+              </svg>
+              <img src="./team/guri.jpg" alt="Guri" class="liquid-media" style="object-position: center top;" onerror="this.onerror=null;this.src='team/guri.jpg';">
+              <div class="liquid-vignette"></div>
+            </figure>
+            <div class="team-card-meta">
+              <div>
+                <h3 class="team-name">Guri</h3>
+                <div class="team-skills">
+                  <span>Video Editing</span>
+                  <span>Meta Ads Management</span>
+                </div>
+              </div>
+              <div class="team-role-badge" style="color: var(--muted);">Creative &amp; Ads</div>
+            </div>
+          </article>
+        </li>
+
+        <li class="fade-up" style="transition-delay: 220ms;">
+          <article class="group">
+            <figure class="liquid-fig team-card-media" role="img" aria-label="Raman — SEO & Web Ops" data-liquid="26">
+              <svg class="liquid-svg" aria-hidden="true">
+                <filter id="liq-raman">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
+                </filter>
+              </svg>
+              <img src="./team/raman.jpg" alt="Raman" class="liquid-media" style="object-position: center top;" onerror="this.onerror=null;this.src='team/raman.jpg';">
+              <div class="liquid-vignette"></div>
+            </figure>
+            <div class="team-card-meta">
+              <div>
+                <h3 class="team-name">Raman</h3>
+                <div class="team-skills">
+                  <span>SEO</span>
+                  <span>Website Management</span>
+                </div>
+              </div>
+              <div class="team-role-badge" style="color: var(--muted);">SEO &amp; Web Ops</div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6) Technologies (2-column editorial list) -->
+    <section id="technologies" class="sec">
+      <div class="story-grid">
+        <div class="story-left">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Technologies</span></div>
+          <h2 class="sec-h2 sec-h2--xl" data-reveal-lines style="max-width: 16ch;">Stack built for speed and scale.</h2>
+          <p class="story-lead fade-up">
+            Working seamlessly across Figma, Framer, Webflow, React, Adobe, and Notion, we bridge the gap between exploratory design systems and production-ready execution.
+          </p>
+        </div>
+
+        <div class="story-right">
+          <ul class="principles-list">
+            <li class="fade-up" style="transition-delay: 0ms;">
+              <span class="principle-idx">01</span>
+              <div>
+                <h3 class="principle-title">Figma &amp; Design Systems</h3>
+                <p class="principle-copy">Tokenized component libraries, high-craft UI/UX designing, and rapid interactive prototypes.</p>
+              </div>
+            </li>
+            <li class="fade-up" style="transition-delay: 90ms;">
+              <span class="principle-idx">02</span>
+              <div>
+                <h3 class="principle-title">React, Framer &amp; Webflow</h3>
+                <p class="principle-copy">Clean frontend builds, conversion-first e-commerce storefronts, and fluid motion engineering.</p>
+              </div>
+            </li>
+            <li class="fade-up" style="transition-delay: 180ms;">
+              <span class="principle-idx">03</span>
+              <div>
+                <h3 class="principle-title">Adobe Creative Suite</h3>
+                <p class="principle-copy">Retention-focused video editing, short-form reels, and high-ROAS Meta Ads creatives.</p>
+              </div>
+            </li>
+            <li class="fade-up" style="transition-delay: 270ms;">
+              <span class="principle-idx">04</span>
+              <div>
+                <h3 class="principle-title">SEO &amp; Notion Growth Ops</h3>
+                <p class="principle-copy">Technical SEO, daily page handling, and transparent sprint tracking from kickoff to launch.</p>
+              </div>
+            </li>
+            <li class="fade-up" style="transition-delay: 360ms;">
+              <span class="principle-idx">05</span>
+              <div>
+                <h3 class="principle-title">Python &amp; FastAPI</h3>
+                <p class="principle-copy">The enquiry API on this page runs on Python — the same stack we use for automation and data work.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) Services (2-col staggered LiquidImage grid) -->
+    <section id="services" class="sec">
+      <div class="sec-head-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Selected Services</span></div>
+          <h2 class="sec-h2 sec-h2--xl" data-reveal-lines style="max-width: 14ch;">The work that moves markets.</h2>
+        </div>
+        <span class="t-eyebrow">04 / Core Pillars</span>
+      </div>
+
+      <ul class="ventures-grid">
+        <li class="fade-up" style="transition-delay: 0ms;">
+          <article class="group">
+            <figure class="liquid-fig venture-media" role="img" aria-label="Web Designing & UI/UX">
+              <div class="uiux-board">
+                <!-- Left: SaaS / Web UI System -->
+                <div class="uiux-panel">
+                  <div class="uiux-topbar">
+                    <div class="uiux-dots"><span></span><span></span><span></span></div>
+                    <span class="uiux-chip">UI System · Figma</span>
+                  </div>
+                  <div class="uiux-kpis">
+                    <div class="uiux-kpi">
+                      <div class="uiux-kpi-num is-accent">99+</div>
+                      <div class="uiux-kpi-lbl">UX Score</div>
+                    </div>
+                    <div class="uiux-kpi">
+                      <div class="uiux-kpi-num">4.2×</div>
+                      <div class="uiux-kpi-lbl">Conversion</div>
+                    </div>
+                  </div>
+                  <div class="uiux-chart">
+                    <div class="uiux-bars">
+                      <span style="height: 36%;"></span>
+                      <span style="height: 54%;"></span>
+                      <span style="height: 48%;"></span>
+                      <span style="height: 74%;"></span>
+                      <span style="height: 66%;"></span>
+                      <span class="is-hot" style="height: 92%;"></span>
+                      <span class="is-hot" style="height: 84%;"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Mobile UX Flow -->
+                <div class="uiux-mobile">
+                  <div class="uiux-topbar">
+                    <span class="uiux-chip">Mobile UX</span>
+                    <span class="uiux-chip" style="color: var(--accent);">v2.4</span>
+                  </div>
+                  <div class="uiux-wire-box">
+                    <div class="uiux-wire-line"></div>
+                    <div class="uiux-wire-line short"></div>
+                  </div>
+                  <div class="uiux-wire-box">
+                    <div class="uiux-wire-line"></div>
+                    <div class="uiux-wire-line short"></div>
+                  </div>
+                  <div class="uiux-cta-pill">Prototype Ready</div>
+                </div>
+              </div>
+              <div class="liquid-vignette"></div>
+            </figure>
+            <div class="venture-row">
+              <div>
+                <h3 class="venture-name">Web Designing &amp; UI/UX</h3>
+                <p class="venture-blurb">End-to-end product architecture, wireframes, and high-converting storefronts built from a blank page.</p>
+              </div>
+              <div class="venture-right">
+                <div class="t-eyebrow">2026</div>
+                <div class="venture-outcome">99+ Lighthouse</div>
+              </div>
+            </div>
+            <div class="venture-cat t-eyebrow">UI/UX Designing · Custom Web</div>
+          </article>
+        </li>
+
+        <li class="fade-up" style="transition-delay: 120ms;">
+          <article class="group">
+            <figure class="liquid-fig venture-media" role="img" aria-label="Meta Ads Management Results">
+              <div class="meta-board">
+                <div class="meta-panel">
+                  <div class="uiux-topbar">
+                    <div class="meta-title-wrap">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff3b1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+                      </svg>
+                      <span class="uiux-chip">Meta Ads Manager</span>
+                    </div>
+                    <span class="meta-status-pill">Best Result</span>
+                  </div>
+
+                  <div class="meta-kpis">
+                    <div class="meta-kpi">
+                      <div class="meta-kpi-val is-accent">4.82×</div>
+                      <div class="meta-kpi-lbl">ROAS</div>
+                    </div>
+                    <div class="meta-kpi">
+                      <div class="meta-kpi-val">3.42%</div>
+                      <div class="meta-kpi-lbl">Reel CTR</div>
+                    </div>
+                    <div class="meta-kpi">
+                      <div class="meta-kpi-val">1.48M</div>
+                      <div class="meta-kpi-lbl">Reach</div>
+                    </div>
+                  </div>
+
+                  <div class="meta-rows">
+                    <div class="meta-row">
+                      <span class="meta-row-name">Reels Hook Test A</span>
+                      <span class="meta-row-stats">
+                        <span>$12.4K → $61.8K</span>
+                        <span class="meta-row-roas">4.98×</span>
+                      </span>
+                    </div>
+                    <div class="meta-row">
+                      <span class="meta-row-name">UGC Dynamic Retarget</span>
+                      <span class="meta-row-stats">
+                        <span>$6.2K → $28.1K</span>
+                        <span class="meta-row-roas">4.53×</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="liquid-vignette"></div>
+            </figure>
+            <div class="venture-row">
+              <div>
+                <h3 class="venture-name">Meta Ads Management</h3>
+                <p class="venture-blurb">Performance creatives, hook testing, and media buying engineered for predictable ROAS.</p>
+              </div>
+              <div class="venture-right">
+                <div class="t-eyebrow">2026</div>
+                <div class="venture-outcome">4.82× ROAS</div>
+              </div>
+            </div>
+            <div class="venture-cat t-eyebrow">Paid Social · 3.42% CTR</div>
+          </article>
+        </li>
+
+        <li class="fade-up" style="transition-delay: 0ms;">
+          <article class="group">
+            <figure class="liquid-fig venture-media" role="img" aria-label="Video editing timeline in Premiere Pro, showing graded cinematic footage of a black muscle car" data-liquid="28">
+              <div class="edit-board">
+                <div class="edit-monitor">
+                  <div class="edit-monitor-bar">
+                    <span class="edit-chip edit-chip--live">Premiere Pro</span>
+                    <span class="edit-chip">Sequence 01 · 4K</span>
+                    <span class="edit-tc">00:00:12:14</span>
+                  </div>
+
+                  <div class="edit-frame">
+                    <div class="edit-frame-fallback" aria-hidden="true"></div>
+                    <img
+                      src="./media/video-edit-frame.jpg"
+                      alt="Cinematic black and white muscle car, graded in the timeline"
+                      class="edit-frame-img"
+                      onerror="this.onerror=null; this.style.display='none';"
+                    >
+                    <span class="edit-safe" aria-hidden="true"></span>
+                    <span class="edit-bar edit-bar--top" aria-hidden="true"></span>
+                    <span class="edit-bar edit-bar--bottom" aria-hidden="true"></span>
+                    <span class="edit-grade">LUT · Cinematic B&amp;W</span>
+                  </div>
+                </div>
+
+                <div class="edit-timeline">
+                  <div class="edit-ruler" aria-hidden="true"></div>
+
+                  <div class="edit-track">
+                    <span class="edit-track-name">V2</span>
+                    <div class="edit-lane">
+                      <span class="edit-clip edit-clip--title" style="left: 8%; width: 26%;"></span>
+                      <span class="edit-clip edit-clip--title" style="left: 62%; width: 22%;"></span>
+                    </div>
+                  </div>
+
+                  <div class="edit-track">
+                    <span class="edit-track-name">V1</span>
+                    <div class="edit-lane">
+                      <span class="edit-clip edit-clip--hot" style="left: 0; width: 31%;"></span>
+                      <span class="edit-clip" style="left: 32%; width: 27%;"></span>
+                      <span class="edit-clip" style="left: 60%; width: 38%;"></span>
+                    </div>
+                  </div>
+
+                  <div class="edit-track">
+                    <span class="edit-track-name">A1</span>
+                    <div class="edit-lane">
+                      <span class="edit-wave" aria-hidden="true">
+                        <span style="height: 34%;"></span><span style="height: 62%;"></span><span style="height: 45%;"></span><span style="height: 78%;"></span><span style="height: 52%;"></span><span style="height: 88%;"></span><span style="height: 40%;"></span><span style="height: 66%;"></span><span style="height: 30%;"></span><span style="height: 72%;"></span><span style="height: 55%;"></span><span style="height: 92%;"></span><span style="height: 44%;"></span><span style="height: 68%;"></span><span style="height: 36%;"></span><span style="height: 58%;"></span><span style="height: 80%;"></span><span style="height: 42%;"></span><span style="height: 64%;"></span><span style="height: 28%;"></span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <span class="edit-playhead" aria-hidden="true"></span>
+                </div>
+
+                <div class="edit-rail" aria-hidden="true">
+                  <span class="edit-tool is-active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l15 8-9 1.6L6 21z"/></svg>
+                  </span>
+                  <span class="edit-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v13"/><path d="M12 3h7"/><path d="M15.5 3v18"/></svg>
+                  </span>
+                  <span class="edit-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14"/><path d="M12 6v13"/></svg>
+                  </span>
+                  <span class="edit-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="10" rx="1.6"/><rect x="11" y="7" width="10" height="10" rx="1.6"/></svg>
+                  </span>
+                  <span class="edit-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9z"/></svg>
+                  </span>
+                  <span class="edit-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 010 6"/></svg>
+                  </span>
+                  <span class="edit-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5L5 19"/><path d="M5 5l5 6 4-4 5 6"/><circle cx="18" cy="5" r="2"/></svg>
+                  </span>
+                  <span class="edit-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="5.5"/><circle cx="12" cy="12" r="2.4"/></svg>
+                  </span>
+                  <span class="edit-rail-spacer"></span>
+                  <span class="edit-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.2-1.6l2-1.2-2-3.4-2 1.2A7 7 0 0014 6.4L13.6 4h-3.2L10 6.4a7 7 0 00-2.8 1.6l-2-1.2-2 3.4 2 1.2A7 7 0 005 12"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="liquid-vignette"></div>
+            </figure>
+            <div class="venture-row">
+              <div>
+                <h3 class="venture-name">Video Editing</h3>
+                <p class="venture-blurb">Scroll-stopping short-form reels, UGC cuts, and motion storytelling built to hold attention.</p>
+              </div>
+              <div class="venture-right">
+                <div class="t-eyebrow">2026</div>
+                <div class="venture-outcome">2.4M+ Views</div>
+              </div>
+            </div>
+            <div class="venture-cat t-eyebrow">Reels · UGC · Motion</div>
+          </article>
+        </li>
+
+        <li class="fade-up" style="transition-delay: 120ms;">
+          <article class="group">
+            <figure class="liquid-fig venture-media" role="img" aria-label="Dropshipping store admin with live orders beside a social page management panel" data-liquid="28">
+              <div class="shop-board">
+                <!-- Left: store admin -->
+                <div class="shop-panel">
+                  <div class="shop-topbar">
+                    <span class="shop-brand"><span class="shop-brand-dot"></span>Store Admin</span>
+                    <span class="shop-live">Live</span>
+                  </div>
+
+                  <div class="shop-kpis">
+                    <div class="shop-kpi">
+                      <div class="shop-kpi-val is-accent">$42.8K</div>
+                      <div class="shop-kpi-lbl">Revenue</div>
+                    </div>
+                    <div class="shop-kpi">
+                      <div class="shop-kpi-val">1,284</div>
+                      <div class="shop-kpi-lbl">Orders</div>
+                    </div>
+                    <div class="shop-kpi">
+                      <div class="shop-kpi-val">3.6%</div>
+                      <div class="shop-kpi-lbl">CVR</div>
+                    </div>
+                  </div>
+
+                  <div class="shop-rows">
+                    <div class="shop-row">
+                      <span class="shop-row-name">#1042 · Oversized Hoodie</span>
+                      <span class="shop-row-meta">
+                        <span class="shop-status is-live">Shipped</span>
+                        <span>$89.00</span>
+                      </span>
+                    </div>
+                    <div class="shop-row">
+                      <span class="shop-row-name">#1041 · Streetwear Tee</span>
+                      <span class="shop-row-meta">
+                        <span class="shop-status">Packed</span>
+                        <span>$49.00</span>
+                      </span>
+                    </div>
+                    <div class="shop-row">
+                      <span class="shop-row-name">#1040 · Cargo Pants</span>
+                      <span class="shop-row-meta">
+                        <span class="shop-status">Paid</span>
+                        <span>$109.00</span>
+                      </span>
+                    </div>
+                    <div class="shop-row">
+                      <span class="shop-row-name">#1039 · Track Jacket</span>
+                      <span class="shop-row-meta">
+                        <span class="shop-status">Delivered</span>
+                        <span>$129.00</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="shop-foot">
+                    <span class="shop-check" aria-hidden="true">✓</span>
+                    Auto-fulfilled by supplier
+                  </div>
+                </div>
+
+                <!-- Right: social page management -->
+                <div class="shop-panel">
+                  <div class="shop-topbar">
+                    <span class="shop-brand"><span class="shop-avatar">AKJ</span>Page</span>
+                    <span class="shop-live">Daily</span>
+                  </div>
+
+                  <div class="shop-page-stats">
+                    <div class="shop-page-stat">
+                      <span class="shop-page-num is-accent">18.4K</span>
+                      <span class="shop-page-lbl">Followers</span>
+                    </div>
+                    <div class="shop-page-stat">
+                      <span class="shop-page-num">+318%</span>
+                      <span class="shop-page-lbl">Reach</span>
+                    </div>
+                  </div>
+
+                  <div class="shop-spark" aria-hidden="true">
+                    <span style="height: 28%;"></span>
+                    <span style="height: 42%;"></span>
+                    <span style="height: 36%;"></span>
+                    <span style="height: 58%;"></span>
+                    <span class="is-hot" style="height: 74%;"></span>
+                    <span class="is-hot" style="height: 94%;"></span>
+                    <span class="is-hot" style="height: 82%;"></span>
+                  </div>
+
+                  <div class="shop-queue">
+                    <div class="shop-queue-item">
+                      <span class="shop-queue-dot"></span>
+                      <span class="shop-queue-name">Reel · Product demo</span>
+                      <span class="shop-queue-time">18:30</span>
+                    </div>
+                    <div class="shop-queue-item">
+                      <span class="shop-queue-dot is-muted"></span>
+                      <span class="shop-queue-name">Carousel · Reviews</span>
+                      <span class="shop-queue-time">09:00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="liquid-vignette"></div>
+            </figure>
+            <div class="venture-row">
+              <div>
+                <h3 class="venture-name">Dropshipping &amp; Page Handling</h3>
+                <p class="venture-blurb">Full e-commerce store handling, SEO optimization, and daily social page management.</p>
+              </div>
+              <div class="venture-right">
+                <div class="t-eyebrow">2026</div>
+                <div class="venture-outcome">+318% Reach</div>
+              </div>
+            </div>
+            <div class="venture-cat t-eyebrow">E-Commerce · SEO · Web Ops</div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 7.6) Start a project (enquiry intake) -->
+    <section id="start" class="sec start-sec">
+      <div class="story-grid">
+        <div class="story-left">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Start a project</span></div>
+          <h2 class="sec-h2" data-reveal-lines style="max-width: 15ch; margin-top: 1.5rem;">
+            Tell us the impossible part.
+          </h2>
+          <p class="story-lead">
+            Tell us what you are building and what makes it hard. Every enquiry is
+            validated and stored by our Python API, then read by Prince, Guri or Raman.
+          </p>
+          <ul class="start-assure">
+            <li>A reply within one business day</li>
+            <li>No obligation, no retainer pitch</li>
+            <li>Details go straight to the team</li>
+          </ul>
+        </div>
+
+        <div class="story-right">
+          <form class="lead-form" id="leadForm" novalidate>
+            <div class="lead-row">
+              <label class="lead-field">
+                <span class="lead-label">Name <span aria-hidden="true">*</span></span>
+                <input class="lead-input" id="leadName" name="name" type="text" placeholder="Prince Dahiya" autocomplete="name" required minlength="2" maxlength="80">
+              </label>
+              <label class="lead-field">
+                <span class="lead-label">Email <span aria-hidden="true">*</span></span>
+                <input class="lead-input" id="leadEmail" name="email" type="email" placeholder="you@brand.com" autocomplete="email" required maxlength="160">
+              </label>
+            </div>
+
+            <div class="lead-row">
+              <label class="lead-field">
+                <span class="lead-label">Company</span>
+                <input class="lead-input" id="leadCompany" name="company" type="text" placeholder="Studio or brand" autocomplete="organization" maxlength="120">
+              </label>
+              <label class="lead-field">
+                <span class="lead-label">Phone</span>
+                <input class="lead-input" id="leadPhone" name="phone" type="tel" placeholder="+91 90000 00000" autocomplete="tel" maxlength="32">
+              </label>
+            </div>
+
+            <label class="lead-field">
+              <span class="lead-label">Budget</span>
+              <select class="lead-select" id="leadBudget" name="budget">
+                <option value="">Not sure yet</option>
+                <option value="Under $3k">Under $3k</option>
+                <option value="$3k – $6k">$3k – $6k</option>
+                <option value="$6k – $10k">$6k – $10k</option>
+                <option value="$10k+">$10k+</option>
+              </select>
+            </label>
+
+            <label class="lead-field">
+              <span class="lead-label">Project <span aria-hidden="true">*</span></span>
+              <textarea class="lead-textarea" id="leadMessage" name="message" rows="4" placeholder="What are you building, and what makes it hard?" required minlength="10" maxlength="2000"></textarea>
+            </label>
+
+            <label class="lead-hp" aria-hidden="true">
+              <span>Leave this field empty</span>
+              <input id="leadWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </label>
+
+            <button class="lead-submit" id="leadSubmit" type="submit">
+              <span id="leadSubmitLabel">Send enquiry</span>
+            </button>
+            <p class="lead-status" id="leadStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8) About (Impact stats + Interactive Voices) -->
+    <section id="about" class="sec">
+      <div class="sec-head-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">About AI KE JUGAADU</span></div>
+          <h2 class="sec-h2" data-reveal-lines>Two decades, measured.</h2>
+        </div>
+        <span class="t-eyebrow">By The Numbers</span>
+      </div>
+
+      <dl class="impact-dl">
+        <div class="impact-cell fade-up" style="transition-delay: 0ms;">
+          <dd class="impact-val">5+</dd>
+          <dt class="impact-dt">Years crafting digital products</dt>
+        </div>
+        <div class="impact-cell fade-up" style="transition-delay: 110ms;">
+          <dd class="impact-val">4.82×</dd>
+          <dt class="impact-dt">Peak Meta Ads campaign ROAS</dt>
+        </div>
+        <div class="impact-cell fade-up" style="transition-delay: 220ms;">
+          <dd class="impact-val">95+</dd>
+          <dt class="impact-dt">Websites &amp; stores shipped</dt>
+        </div>
+        <div class="impact-cell fade-up" style="transition-delay: 330ms;">
+          <dd class="impact-val">2.4M+</dd>
+          <dt class="impact-dt">Organic &amp; paid video views</dt>
+        </div>
+      </dl>
+
+      <!-- Interactive Voices -->
+      <div style="margin-top: var(--section);">
+        <div class="sec-head-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Voices</span></div>
+            <h2 class="sec-h2" data-reveal-lines>What they say.</h2>
+          </div>
+        </div>
+
+        <div class="voices-grid">
+          <ul class="voices-left">
+            <li>
+              <button type="button" class="voice-btn is-active" data-voice="0">
+                <span class="voice-idx">01</span>
+                <div>
+                  <div class="voice-name">Elena Cardoso</div>
+                  <div class="voice-role">Managing Partner, Meridian Ventures</div>
+                </div>
+                <span class="voice-rule"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="voice-btn" data-voice="1">
+                <span class="voice-idx">02</span>
+                <div>
+                  <div class="voice-name">David Okonkwo</div>
+                  <div class="voice-role">Founder &amp; CEO, Cadence Health</div>
+                </div>
+                <span class="voice-rule"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="voice-btn" data-voice="2">
+                <span class="voice-idx">03</span>
+                <div>
+                  <div class="voice-name">Priya Nandakumar</div>
+                  <div class="voice-role">CEO, Northwind Energy</div>
+                </div>
+                <span class="voice-rule"></span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="voices-right">
+            <div class="voice-panel">
+              <blockquote class="voice-quote-box">
+                <p class="voice-quote" id="voiceQuote"></p>
+              </blockquote>
+              <div class="voice-portrait-box fade-up">
+                <figure class="liquid-fig" style="aspect-ratio: 4/5; border-radius: 0.125rem;" role="img" aria-label="Client portrait" data-liquid="22">
+                  <svg class="liquid-svg" aria-hidden="true">
+                    <filter id="liq-voice">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>
+                      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
+                    </filter>
+                  </svg>
+                  <img
+                    id="voiceImg"
+                    src="./team/prince.jpg"
+                    alt="Prince — Team Leader"
+                    class="liquid-media"
+                    style="object-position: center top;"
+                  >
+                  <div class="liquid-vignette"></div>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9) ContactFooter -->
+    <footer id="contact" class="contact-footer">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Let's Build</span></div>
+      <h2 class="sec-h2 sec-h2--xl" data-reveal-lines style="max-width: 18ch;">
+        Have something the world says can't be done?
+      </h2>
+      <p class="story-lead fade-up" style="max-width: 44ch;">
+        That's usually where we start. Prince, Guri, and Raman read every message we're sent.
+      </p>
+
+      <a href="mailto:hello@aikejugaadu.com" class="email-link">
+        <span>hello@aikejugaadu.com</span>
+        <span class="email-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <div class="footer-bar">
+        <div class="footer-left">
+          <p class="footer-sig">AI KE JUGAADU</p>
+          <p class="footer-sub t-eyebrow">Designed &amp; built with conviction.</p>
+        </div>
+
+        <nav class="footer-mid" aria-label="Social">
+          <ul class="social-list">
+            <li>
+              <a href="https://instagram.com/aikejugaadu" target="_blank" rel="noreferrer noopener" class="social-link social-link--ig" aria-label="Instagram — @aikejugaadu">
+                <span class="social-rule"></span>
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="ig-mark" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#feda75"/>
+                      <stop offset="30%" stop-color="#fa7e1e"/>
+                      <stop offset="55%" stop-color="#d62976"/>
+                      <stop offset="80%" stop-color="#962fbf"/>
+                      <stop offset="100%" stop-color="#4f5bd5"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 1.802c-3.145 0-3.499.012-4.735.068-2.419.11-3.522 1.22-3.633 3.633-.056 1.235-.067 1.589-.067 4.734 0 3.146.011 3.5.067 4.735.111 2.409 1.21 3.522 3.633 3.633 1.235.056 1.589.067 4.735.067 3.145 0 3.499-.011 4.734-.067 2.42-.111 3.522-1.22 3.633-3.633.056-1.235.067-1.589.067-4.735 0-3.145-.011-3.499-.067-4.734-.111-2.409-1.21-3.522-3.633-3.633-1.235-.056-1.589-.068-4.734-.068zm0 3.064a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/>
+                </svg>
+                <span>@aikejugaadu</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://youtube.com/@aikejugaadu" target="_blank" rel="noreferrer noopener" class="social-link social-link--yt" aria-label="YouTube — @aikejugaadu">
+                <span class="social-rule"></span>
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>@aikejugaadu</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/aikejugaadu" target="_blank" rel="noreferrer noopener" class="social-link social-link--x" aria-label="X — @aikejugaadu">
+                <span class="social-rule"></span>
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.063-6.932zm-1.294 19.49h2.039L6.486 3.24H4.298l13.309 17.402z"/></svg>
+                <span>@aikejugaadu</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://facebook.com/aikejugaadu" target="_blank" rel="noreferrer noopener" class="social-link social-link--fb" aria-label="Facebook — @aikejugaadu">
+                <span class="social-rule"></span>
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span>@aikejugaadu</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="footer-right">
+          <p class="t-eyebrow" style="letter-spacing: 0.18em;">© 2026 AI KE JUGAADU. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Adaptive grid (above 1920px) -->
+  <script>
+    (function () {
+      const FONT_BASE = 16, BASE_W = 1920, COEF = 0.6666;
+      function applyAdaptiveGrid() {
+        const w = window.innerWidth;
+        const reduction = ((BASE_W - w) / BASE_W) * 100 * COEF;
+        const size = FONT_BASE - (FONT_BASE * reduction) / 100;
+        if (size > FONT_BASE) document.documentElement.style.fontSize = size + "px";
+        else document.documentElement.style.removeProperty("font-size");
+      }
+      applyAdaptiveGrid();
+      addEventListener("resize", applyAdaptiveGrid);
+    })();
+  </script>
+
+  <!-- Lenis smooth scroll + Motion + Interactions -->
+
+  <!-- Enquiry form (talks to the Python/FastAPI service) -->
+</body>
+</html>
