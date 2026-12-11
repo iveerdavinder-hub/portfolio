@@ -664,16 +664,17 @@
       transform: translateY(0);
     }
 
-    /* 5) Team (3 profiles, Prince first as leader) */
+    /* 5) Team (Prince, team leader) */
     .team-grid {
       margin-top: 4rem;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 4rem var(--gutter);
     }
 
     @media (min-width: 768px) {
-      .team-grid { grid-template-columns: repeat(3, 1fr); }
+      /* One profile: a portrait-width column reads better than a full row. */
+      .team-grid { grid-template-columns: minmax(0, 22rem); }
     }
 
     .team-card-media {
@@ -2491,14 +2492,14 @@
       </div>
     </section>
 
-    <!-- 5) Team (Prince first as Leader, Guri, Raman) -->
+    <!-- 5) Team (Prince, team leader) -->
     <section id="team" class="sec">
       <div class="sec-head-row">
         <div>
           <div class="eyebrow"><span class="eyebrow-dot"></span><span class="t-eyebrow">Leadership &amp; Team</span></div>
           <h2 class="sec-h2 sec-h2--xl" data-reveal-lines style="max-width: 16ch;">Meet the team.</h2>
         </div>
-        <span class="t-eyebrow">03 / Specialists</span>
+        <span class="t-eyebrow">01 / Specialist</span>
       </div>
 
       <ul class="team-grid">
@@ -2525,56 +2526,6 @@
                 </div>
               </div>
               <div class="team-role-badge">Team Leader</div>
-            </div>
-          </article>
-        </li>
-
-        <li class="fade-up" style="transition-delay: 110ms;">
-          <article class="group">
-            <figure class="liquid-fig team-card-media" role="img" aria-label="Guri — Creative & Ads" data-liquid="26">
-              <svg class="liquid-svg" aria-hidden="true">
-                <filter id="liq-guri">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
-                </filter>
-              </svg>
-              <img src="./team/guri.jpg" alt="Guri" class="liquid-media" style="object-position: center top;" onerror="this.onerror=null;this.src='team/guri.jpg';">
-              <div class="liquid-vignette"></div>
-            </figure>
-            <div class="team-card-meta">
-              <div>
-                <h3 class="team-name">Guri</h3>
-                <div class="team-skills">
-                  <span>Video Editing</span>
-                  <span>Meta Ads Management</span>
-                </div>
-              </div>
-              <div class="team-role-badge" style="color: var(--muted);">Creative &amp; Ads</div>
-            </div>
-          </article>
-        </li>
-
-        <li class="fade-up" style="transition-delay: 220ms;">
-          <article class="group">
-            <figure class="liquid-fig team-card-media" role="img" aria-label="Raman — SEO & Web Ops" data-liquid="26">
-              <svg class="liquid-svg" aria-hidden="true">
-                <filter id="liq-raman">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
-                </filter>
-              </svg>
-              <img src="./team/raman.jpg" alt="Raman" class="liquid-media" style="object-position: center top;" onerror="this.onerror=null;this.src='team/raman.jpg';">
-              <div class="liquid-vignette"></div>
-            </figure>
-            <div class="team-card-meta">
-              <div>
-                <h3 class="team-name">Raman</h3>
-                <div class="team-skills">
-                  <span>SEO</span>
-                  <span>Website Management</span>
-                </div>
-              </div>
-              <div class="team-role-badge" style="color: var(--muted);">SEO &amp; Web Ops</div>
             </div>
           </article>
         </li>
@@ -3013,7 +2964,7 @@
           </h2>
           <p class="story-lead">
             Tell us what you are building and what makes it hard. Every enquiry is
-            validated and stored by our Python API, then read by Prince, Guri or Raman.
+            validated and stored by our Python API, then read by Prince.
           </p>
           <ul class="start-assure">
             <li>A reply within one business day</li>
@@ -3184,7 +3135,7 @@
         Have something the world says can't be done?
       </h2>
       <p class="story-lead fade-up" style="max-width: 44ch;">
-        That's usually where we start. Prince, Guri, and Raman read every message we're sent.
+        That's usually where we start. Prince reads every message we're sent.
       </p>
 
       <a href="mailto:hello@aikejugaadu.com" class="email-link">
